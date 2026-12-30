@@ -18,20 +18,23 @@
 
   <style>
     :root {
-      --bg: #0B0C0E;
-      --bg-elevated: #111317;
-      --glass: rgba(255, 255, 255, 0.038);
-      --glass-hover: rgba(255, 255, 255, 0.068);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #F5F6F8;
-      --text-secondary: rgba(245, 246, 248, 0.62);
-      --text-tertiary: rgba(245, 246, 248, 0.40);
-      --radius-card: 24px;
+      --bg: #08090B;
+      --bg-elevated: #101216;
+      --glass-tint: rgba(20, 22, 27, 0.56);
+      --border-subtle: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #F6F7F9;
+      --text-secondary: rgba(246, 247, 249, 0.64);
+      --text-tertiary: rgba(246, 247, 249, 0.42);
+      --radius-card: 26px;
       --radius-pill: 999px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --spring: cubic-bezier(0.34, 1.48, 0.64, 1);
-      --shadow-glass: 0 26px 68px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --shadow-glass:
+        0 30px 72px rgba(0, 0, 0, 0.62),
+        0 4px 16px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
       --mx: 50vw;
       --my: 24vh;
     }
@@ -40,6 +43,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -54,7 +58,12 @@
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
       color: var(--text);
-      background-color: var(--bg);
+      background:
+        radial-gradient(1200px 680px at 50% -180px, rgba(210, 220, 236, 0.14) 0%, rgba(120, 130, 148, 0.05) 45%, transparent 72%),
+        radial-gradient(900px 580px at 8% 42%, rgba(140, 152, 172, 0.075) 0%, transparent 66%),
+        radial-gradient(880px 580px at 92% 70%, rgba(130, 142, 164, 0.07) 0%, transparent 66%),
+        var(--bg);
+      background-attachment: fixed;
       overflow-x: clip;
       position: relative;
     }
@@ -69,25 +78,25 @@
       .text-mobile { display: inline; }
     }
 
-    /* ==================== Atmospheric Ambient Layers ==================== */
+    /* ==================== Atmospheric Ambient Depth ==================== */
     .ambient-glow {
       position: fixed;
-      inset: -180px -10vw auto -10vw;
-      height: 760px;
+      inset: -190px -12vw auto -12vw;
+      height: 780px;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(64% 58% at 50% 24%, rgba(226, 232, 242, 0.12) 0%, rgba(146, 154, 168, 0.045) 42%, transparent 74%),
-        radial-gradient(38% 42% at 24% 38%, rgba(180, 188, 204, 0.055) 0%, transparent 72%),
-        radial-gradient(38% 42% at 76% 36%, rgba(162, 170, 186, 0.05) 0%, transparent 72%);
-      filter: blur(28px);
-      animation: ambientBreath 11s ease-in-out infinite;
+        radial-gradient(60% 56% at 50% 26%, rgba(235, 240, 250, 0.14) 0%, rgba(146, 156, 174, 0.05) 44%, transparent 74%),
+        radial-gradient(36% 42% at 22% 40%, rgba(190, 200, 218, 0.07) 0%, transparent 70%),
+        radial-gradient(36% 42% at 78% 36%, rgba(170, 180, 200, 0.065) 0%, transparent 70%);
+      filter: blur(36px);
+      animation: ambientBreath 12s ease-in-out infinite;
       will-change: transform, opacity;
     }
 
     @keyframes ambientBreath {
       0%, 100% { opacity: 0.78; transform: translateY(0) scale(1); }
-      50% { opacity: 1; transform: translateY(14px) scale(1.04); }
+      50% { opacity: 1; transform: translateY(18px) scale(1.045); }
     }
 
     .ambient-grid {
@@ -96,20 +105,19 @@
       pointer-events: none;
       z-index: 0;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.048) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.048) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
       background-size: 56px 56px;
       opacity: 0.85;
-      -webkit-mask-image: radial-gradient(360px circle at var(--mx) var(--my), rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 48%, transparent 76%);
-      mask-image: radial-gradient(360px circle at var(--mx) var(--my), rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 48%, transparent 76%);
-      transition: opacity 0.4s ease;
+      -webkit-mask-image: radial-gradient(380px circle at var(--mx) var(--my), rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 48%, transparent 76%);
+      mask-image: radial-gradient(380px circle at var(--mx) var(--my), rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 48%, transparent 76%);
     }
 
     @media (hover: none) and (pointer: coarse) {
       .ambient-grid {
-        opacity: 0.22;
-        -webkit-mask-image: radial-gradient(circle at 50% 0%, #000, transparent 65%);
-        mask-image: radial-gradient(circle at 50% 0%, #000, transparent 65%);
+        opacity: 0.2;
+        -webkit-mask-image: radial-gradient(circle at 50% 0%, #000, transparent 62%);
+        mask-image: radial-gradient(circle at 50% 0%, #000, transparent 62%);
       }
     }
 
@@ -118,15 +126,15 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.028;
+      opacity: 0.025;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* ==================== Staggered Reveal ==================== */
+    /* ==================== Staggered Entrance ==================== */
     .reveal {
       opacity: 0;
       transform: translateY(16px);
-      animation: fadeUp 0.72s var(--ease) forwards;
+      animation: fadeUp 0.7s var(--ease) forwards;
       animation-delay: var(--d, 0ms);
     }
 
@@ -134,29 +142,30 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==================== Layout Shell (iOS Safari & Telegram Safe Area) ==================== */
+    /* ==================== App Shell ==================== */
     .app {
       position: relative;
       z-index: 1;
       max-width: 1280px;
       width: 100%;
       margin: 0 auto;
-      padding: calc(16px + env(safe-area-inset-top)) clamp(12px, 3vw, 28px) calc(56px + env(safe-area-inset-bottom));
+      padding: calc(14px + env(safe-area-inset-top)) clamp(12px, 3vw, 28px) calc(56px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
-    /* ==================== Liquid Glass Spotlight Surface ==================== */
+    /* ==================== iOS 26 Liquid Glass Card ==================== */
     .glass-card {
       position: relative;
       min-width: 0;
       width: 100%;
       border-radius: var(--radius-card);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.046) 0%, rgba(255, 255, 255, 0.024) 100%);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(28px) saturate(145%);
-      -webkit-backdrop-filter: blur(28px) saturate(145%);
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.092) 0%, rgba(255, 255, 255, 0.028) 38%, rgba(16, 18, 22, 0.54) 100%),
+        var(--glass-tint);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
       box-shadow: var(--shadow-glass);
       padding: clamp(14px, 2.5vw, 26px);
       isolation: isolate;
@@ -165,28 +174,28 @@
       --spot: 0;
     }
 
+    /* Permanent refractive 1px gradient glass border */
     .glass-card::before {
       content: "";
       position: absolute;
-      inset: -1px;
+      inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: radial-gradient(
-        380px circle at var(--cx) var(--cy),
-        rgba(255, 255, 255, 0.56) 0%,
-        rgba(220, 226, 236, 0.18) 34%,
-        transparent 68%
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.25) 0%,
+        rgba(255, 255, 255, 0.03) 40%,
+        rgba(255, 255, 255, 0.12) 100%
       );
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       mask-composite: exclude;
       pointer-events: none;
-      opacity: var(--spot);
-      transition: opacity 0.35s var(--ease);
       z-index: 2;
     }
 
+    /* Dynamic cursor specular reflection (desktop) */
     .glass-card::after {
       content: "";
       position: absolute;
@@ -194,8 +203,8 @@
       border-radius: inherit;
       background: radial-gradient(
         520px circle at var(--cx) var(--cy),
-        rgba(255, 255, 255, 0.058) 0%,
-        rgba(205, 212, 224, 0.018) 38%,
+        rgba(255, 255, 255, 0.075) 0%,
+        rgba(210, 218, 232, 0.022) 38%,
         transparent 66%
       );
       pointer-events: none;
@@ -216,7 +225,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px 16px;
-      padding: 12px 16px;
+      padding: 11px 16px;
+      border-radius: 22px;
     }
 
     .brand {
@@ -236,7 +246,7 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.58));
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.62));
       transition: transform 0.36s var(--spring);
     }
 
@@ -280,10 +290,12 @@
       gap: 7px;
       padding: 7px 13px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.042);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      color: rgba(245, 246, 248, 0.84);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 20px rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      color: rgba(246, 247, 249, 0.88);
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.015em;
@@ -297,7 +309,7 @@
       height: 6px;
       border-radius: 50%;
       background: #FFFFFF;
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
       flex-shrink: 0;
     }
 
@@ -315,7 +327,7 @@
       100% { transform: scale(1.9); opacity: 0; }
     }
 
-    /* ==================== Segmented Tabs ==================== */
+    /* ==================== Floating iOS 26 Glass Pill Dock ==================== */
     .tabs-wrap {
       display: flex;
       justify-content: center;
@@ -328,25 +340,47 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       padding: 5px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.038);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px rgba(0, 0, 0, 0.42);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(16, 18, 22, 0.52) 100%);
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      box-shadow:
+        0 20px 46px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
       width: min(100%, 710px);
+      isolation: isolate;
     }
 
+    .tabs::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04) 42%, rgba(255, 255, 255, 0.14));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Flowing liquid glass droplet indicator */
     .tab-indicator {
       position: absolute;
       top: 5px;
       bottom: 5px;
       left: 5px;
       border-radius: var(--radius-pill);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.08) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-      transition: transform 0.42s var(--spring), width 0.42s var(--spring);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.11) 56%, rgba(255, 255, 255, 0.16) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.5s var(--spring), width 0.5s var(--spring);
       pointer-events: none;
+      z-index: 0;
     }
 
     .tab-btn {
@@ -366,13 +400,15 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: color 0.24s var(--ease);
+      transition: color 0.24s var(--ease), transform 0.2s var(--spring);
       white-space: nowrap;
       min-width: 0;
     }
 
+    .tab-btn:active { transform: scale(0.95); }
+
     .tab-btn:hover,
-    .tab-btn[aria-selected="true"] { color: var(--text); }
+    .tab-btn[aria-selected="true"] { color: #FFFFFF; }
 
     .tab-btn svg {
       width: 15px;
@@ -396,8 +432,8 @@
       font-size: clamp(24px, 4.2vw, 42px);
       font-weight: 600;
       letter-spacing: -0.036em;
-      line-height: 1.1;
-      background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.56) 100%);
+      line-height: 1.08;
+      background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.58) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -436,7 +472,7 @@
       margin: 0 auto;
     }
 
-    /* ==================== Dropzone + Halo Pulse ==================== */
+    /* ==================== Dropzone ==================== */
     .dropzone {
       position: relative;
       display: flex;
@@ -445,34 +481,35 @@
       justify-content: center;
       text-align: center;
       gap: 14px;
-      min-height: 340px;
+      min-height: 330px;
       padding: 36px 20px;
       border-radius: 20px;
-      border: 1px dashed rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.016);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.008) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       cursor: pointer;
       transition: border-color 0.28s var(--ease), background 0.28s var(--ease), transform 0.28s var(--ease);
     }
 
     .dropzone:hover,
     .dropzone.dragover {
-      border-color: rgba(255, 255, 255, 0.46);
-      background: rgba(255, 255, 255, 0.044);
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.055);
     }
 
-    .dropzone.dragover { transform: scale(0.994); }
+    .dropzone.dragover { transform: scale(0.992); }
 
     .drop-icon {
       position: relative;
-      width: 60px;
-      height: 60px;
+      width: 62px;
+      height: 62px;
       border-radius: 20px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       display: grid;
       place-items: center;
       color: var(--text);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 36px rgba(0, 0, 0, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 18px 38px rgba(0, 0, 0, 0.44);
       transition: transform 0.36s var(--spring), border-color 0.28s var(--ease);
     }
 
@@ -482,7 +519,7 @@
       position: absolute;
       inset: -8px;
       border-radius: 26px;
-      border: 1px solid rgba(255, 255, 255, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.4);
       opacity: 0;
       pointer-events: none;
     }
@@ -490,7 +527,7 @@
     .dropzone:hover .drop-icon,
     .dropzone.dragover .drop-icon {
       transform: translateY(-2px) scale(1.05);
-      border-color: rgba(255, 255, 255, 0.34);
+      border-color: rgba(255, 255, 255, 0.38);
     }
 
     .dropzone:hover .drop-icon::before,
@@ -532,7 +569,7 @@
 
     .file-input { display: none; }
 
-    /* ==================== Springy Buttons ==================== */
+    /* ==================== Tactile Liquid Glass Buttons ==================== */
     .btn {
       appearance: none;
       border: 1px solid transparent;
@@ -546,43 +583,52 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.28s var(--spring), background 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), opacity 0.2s ease;
+      transition: transform 0.2s var(--spring), background 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), opacity 0.2s ease;
       text-decoration: none;
       white-space: nowrap;
       max-width: 100%;
     }
 
     .btn:hover:not(:disabled) { transform: translateY(-1px); }
-    .btn:active:not(:disabled) { transform: scale(0.955); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
     .btn-primary {
-      background: linear-gradient(180deg, #FFFFFF 0%, #D5DAE2 100%);
-      color: #0B0C0E;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      background: linear-gradient(180deg, #FFFFFF 0%, #D7DCE4 100%);
+      color: #08090B;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.52),
+        0 0 0 1px rgba(255, 255, 255, 0.45),
+        inset 0 1px 0 #FFFFFF;
       font-weight: 600;
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: linear-gradient(180deg, #FFFFFF 0%, #E7EAF0 100%);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.56), inset 0 1px 0 #FFFFFF;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E9ECF2 100%);
+      box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.6),
+        0 0 18px rgba(255, 255, 255, 0.16),
+        inset 0 1px 0 #FFFFFF;
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: var(--border-strong);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.115) 0%, rgba(255, 255, 255, 0.045) 100%);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
       color: var(--text);
     }
 
     .btn-secondary:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.115);
-      border-color: rgba(255, 255, 255, 0.28);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.165) 0%, rgba(255, 255, 255, 0.075) 100%);
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
     .btn-ghost {
-      background: transparent;
-      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.025);
+      border-color: rgba(255, 255, 255, 0.11);
       color: var(--text-secondary);
       padding: 8px 13px;
       font-size: 12.5px;
@@ -590,15 +636,11 @@
 
     .btn-ghost:hover:not(:disabled) {
       color: var(--text);
-      border-color: var(--border-strong);
-      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.07);
     }
 
-    .btn-compact {
-      padding: 6px 12px;
-      font-size: 12px;
-    }
-
+    .btn-compact { padding: 6px 12px; font-size: 12px; }
     .btn-full { width: 100%; }
 
     /* ==================== Controls Sidebar ==================== */
@@ -636,66 +678,79 @@
 
     .divider {
       height: 1px;
-      background: rgba(255, 255, 255, 0.08);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
     }
 
-    /* Monochrome Sliders */
+    /* ==================== Luminous Glass Sliders ==================== */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 24px;
+      height: 26px;
       background: transparent;
       cursor: pointer;
     }
 
     input[type="range"]::-webkit-slider-runnable-track {
-      height: 4px;
+      height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.18));
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
     }
 
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: #FFFFFF;
-      border: 1px solid rgba(0, 0, 0, 0.25);
-      margin-top: -7px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-      transition: transform 0.2s var(--spring);
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #DCE1EA 72%, #B5BCC7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      margin-top: -7.5px;
+      box-shadow:
+        0 0 14px rgba(255, 255, 255, 0.34),
+        0 4px 12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 #FFFFFF;
+      transition: transform 0.2s var(--spring), box-shadow 0.2s ease;
     }
 
-    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    input[type="range"]::-webkit-slider-thumb:hover,
+    input[type="range"]:active::-webkit-slider-thumb {
+      transform: scale(1.16);
+      box-shadow:
+        0 0 22px rgba(255, 255, 255, 0.55),
+        0 5px 14px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 #FFFFFF;
+    }
 
     input[type="range"]::-moz-range-track {
-      height: 4px;
+      height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
     }
 
     input[type="range"]::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: #FFFFFF;
-      border: 1px solid rgba(0, 0, 0, 0.25);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #DCE1EA 72%, #B5BCC7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.34), 0 4px 12px rgba(0, 0, 0, 0.65);
     }
 
     input[type="range"]:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    /* Segmented Controls */
+    /* ==================== Glass Segmented Controls ==================== */
     .seg {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
       padding: 4px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.036);
-      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.042);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.38);
       max-width: 100%;
     }
 
@@ -705,7 +760,7 @@
       appearance: none;
       background: transparent;
       border: 1px solid transparent;
-      border-radius: 10px;
+      border-radius: 11px;
       color: var(--text-secondary);
       font: inherit;
       font-size: 12px;
@@ -716,7 +771,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: all 0.24s var(--ease);
+      transition: all 0.24s var(--spring);
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -724,22 +779,20 @@
       min-width: 0;
     }
 
+    .seg-btn:active:not(:disabled) { transform: scale(0.95); }
     .seg-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
-    .seg-btn:hover { color: var(--text); }
+    .seg-btn:hover:not(:disabled) { color: var(--text); }
 
     .seg-btn.active {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.125);
-      border-color: rgba(255, 255, 255, 0.2);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.09) 100%);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 14px rgba(0, 0, 0, 0.38);
     }
 
-    .seg-btn:disabled {
-      opacity: 0.38;
-      cursor: not-allowed;
-    }
+    .seg-btn:disabled { opacity: 0.36; cursor: not-allowed; }
 
-    /* Swatches */
+    /* ==================== Theme Swatches ==================== */
     .swatches {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -748,9 +801,9 @@
 
     .swatch {
       appearance: none;
-      background: rgba(255, 255, 255, 0.028);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
       padding: 6px;
       cursor: pointer;
       display: flex;
@@ -768,22 +821,25 @@
     }
 
     .swatch:hover {
-      border-color: var(--border-strong);
+      border-color: rgba(255, 255, 255, 0.24);
       color: var(--text);
       transform: translateY(-1px);
     }
 
+    .swatch:active { transform: scale(0.96); }
+
     .swatch.active {
-      border-color: rgba(255, 255, 255, 0.65);
-      background: rgba(255, 255, 255, 0.085);
+      border-color: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.1);
       color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .swatch-preview {
       width: 100%;
       height: 34px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .sw-graphite { background: radial-gradient(circle at 30% 20%, #262930 0%, #101215 62%, #08090B 100%); }
@@ -795,15 +851,16 @@
         linear-gradient(160deg, #1E2127 0%, #0D0F12 100%);
     }
 
-    /* ==================== Neural Progress Box ==================== */
+    /* ==================== Progress Box ==================== */
     .progress-box {
       display: none;
       flex-direction: column;
       gap: 13px;
       padding: 20px;
       border-radius: 20px;
-      background: rgba(255, 255, 255, 0.036);
-      border: 1px solid var(--border-strong);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
       margin-top: 8px;
     }
 
@@ -839,7 +896,7 @@
       width: 15px;
       height: 15px;
       border-radius: 50%;
-      border: 1.8px solid rgba(255, 255, 255, 0.18);
+      border: 1.8px solid rgba(255, 255, 255, 0.2);
       border-top-color: #FFFFFF;
       animation: spin 0.85s linear infinite;
       flex-shrink: 0;
@@ -847,10 +904,7 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .progress-status {
-      color: var(--text);
-      font-weight: 500;
-    }
+    .progress-status { color: var(--text); font-weight: 500; }
 
     .progress-timer {
       font-variant-numeric: tabular-nums;
@@ -866,6 +920,7 @@
       background: rgba(255, 255, 255, 0.1);
       overflow: hidden;
       position: relative;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
     }
 
     .progress-bar {
@@ -873,7 +928,8 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.62) 0%, #FFFFFF 100%);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.65) 0%, #FFFFFF 100%);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
       transition: width 0.28s var(--ease);
       overflow: hidden;
     }
@@ -915,7 +971,7 @@
       margin-top: 12px;
       padding: 14px 16px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.055);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #FFFFFF;
       font-size: 13px;
@@ -927,11 +983,7 @@
     }
 
     .error-banner.visible { display: flex; }
-
-    .error-text {
-      flex: 1 1 200px;
-      min-width: 0;
-    }
+    .error-text { flex: 1 1 200px; min-width: 0; }
 
     /* ==================== Before / After + Magic Brush Stage ==================== */
     .bg-workspace {
@@ -952,7 +1004,8 @@
       margin: 0 auto;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
       background-color: #14161A;
       user-select: none;
       -webkit-user-select: none;
@@ -975,7 +1028,6 @@
 
     .compare-stage.solid-white { background: #F4F5F7; }
     .compare-stage.solid-dark { background: #0B0C0E; }
-
     .compare-stage.brush-active { cursor: none; }
 
     .compare-stage.brush-active .compare-before-wrap,
@@ -1034,15 +1086,15 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       transform: translate(-50%, -50%);
-      background: rgba(255, 255, 255, 0.96);
+      background: linear-gradient(180deg, #FFFFFF 0%, #D9DFE8 100%);
       color: #0B0C0E;
       display: grid;
       place-items: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 #FFFFFF;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), inset 0 1px 0 #FFFFFF;
       transition: transform 0.2s var(--spring);
     }
 
@@ -1051,12 +1103,12 @@
     .compare-badge {
       position: absolute;
       top: 12px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: var(--radius-pill);
-      background: rgba(11, 12, 14, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(11, 12, 14, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
       color: #FFFFFF;
       font-size: 10.5px;
       font-weight: 600;
@@ -1070,6 +1122,7 @@
     .compare-badge.left { left: 12px; }
     .compare-badge.right { right: 12px; }
 
+    /* Brush cursor & Mobile Touch Magnifier Loupe */
     .brush-cursor {
       position: fixed;
       top: 0;
@@ -1078,29 +1131,54 @@
       height: 44px;
       border-radius: 50%;
       pointer-events: none;
-      z-index: 90;
+      z-index: 95;
       transform: translate(-50%, -50%);
       display: none;
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.94);
       background: rgba(255, 255, 255, 0.14);
       box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 4px 16px rgba(0, 0, 0, 0.35);
     }
 
     .brush-cursor.erase {
       border-style: dashed;
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.24);
     }
 
     .brush-cursor.visible { display: block; }
 
+    .brush-loupe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 110;
+      transform: translate(-50%, -50%);
+      display: none;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      background: #14161A;
+    }
+
+    .brush-loupe.visible { display: block; }
+    .brush-loupe canvas { width: 100%; height: 100%; display: block; }
+
+    /* Studio Refine Panel */
     .refine-panel {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
       gap: 14px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.032);
-      border: 1px solid var(--border);
+      padding: 15px 16px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.052) 0%, rgba(255, 255, 255, 0.018) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .refine-block {
@@ -1161,8 +1239,9 @@
       color: var(--text-secondary);
       padding: 6px 12px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
       font-variant-numeric: tabular-nums;
       max-width: 100%;
       overflow: hidden;
@@ -1180,7 +1259,7 @@
       padding: 14px;
       border-radius: 18px;
       background: rgba(0, 0, 0, 0.36);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       overflow: hidden;
       transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
     }
@@ -1204,11 +1283,11 @@
       bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: var(--radius-pill);
       background: rgba(11, 12, 14, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
       font-size: 11px;
       color: var(--text-secondary);
       max-width: calc(100% - 20px);
@@ -1231,7 +1310,7 @@
 
     .conv-preview-box {
       border-radius: 18px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       background: #0D0F12;
       min-height: 260px;
       max-height: 52vh;
@@ -1259,8 +1338,9 @@
     .stat {
       padding: 13px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.032);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -1268,8 +1348,8 @@
     }
 
     .stat.highlight {
-      background: rgba(255, 255, 255, 0.072);
-      border-color: var(--border-strong);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.045) 100%);
+      border-color: rgba(255, 255, 255, 0.2);
     }
 
     .stat-label {
@@ -1305,8 +1385,8 @@
       min-width: 0;
       padding: 9px 10px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text);
       font: inherit;
       font-size: 13px;
@@ -1315,7 +1395,7 @@
       transition: border-color 0.2s var(--ease);
     }
 
-    .num-field:focus { border-color: rgba(255, 255, 255, 0.5); }
+    .num-field:focus { border-color: rgba(255, 255, 255, 0.52); }
 
     .chip-row {
       display: flex;
@@ -1327,29 +1407,30 @@
       appearance: none;
       padding: 6px 11px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text-secondary);
       font: inherit;
       font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
       font-variant-numeric: tabular-nums;
-      transition: all 0.24s var(--spring);
+      transition: all 0.22s var(--spring);
     }
 
     .chip:hover {
       color: var(--text);
-      border-color: var(--border-strong);
+      border-color: rgba(255, 255, 255, 0.26);
       transform: translateY(-1px);
     }
 
     .chip:active { transform: scale(0.95); }
 
     .chip.active {
-      background: rgba(255, 255, 255, 0.145);
-      border-color: rgba(255, 255, 255, 0.36);
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.38);
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .helper-note {
@@ -1377,46 +1458,46 @@
       gap: 5px;
       color: var(--text-secondary);
       text-decoration: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
       padding-bottom: 1px;
       transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
     }
 
     .footer a:hover {
       color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.55);
+      border-color: rgba(255, 255, 255, 0.58);
     }
 
-    /* ==================== Toast (Top Floating Pill — never covers controls below image) ==================== */
+    /* ==================== Top Floating Dynamic-Island Toast ==================== */
     .toast {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top));
       left: 50%;
-      transform: translateX(-50%) translateY(-18px);
+      transform: translateX(-50%) translateY(-20px) scale(0.94);
       opacity: 0;
       pointer-events: none;
       padding: 10px 18px;
       border-radius: var(--radius-pill);
-      background: rgba(20, 22, 26, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
-      color: var(--text);
+      background: linear-gradient(180deg, rgba(36, 40, 48, 0.92) 0%, rgba(18, 20, 25, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      color: #FFFFFF;
       font-size: 13px;
       font-weight: 500;
       text-align: center;
       max-width: calc(100vw - 24px);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.62);
-      transition: opacity 0.24s var(--ease), transform 0.34s var(--spring);
-      z-index: 120;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: opacity 0.24s var(--ease), transform 0.36s var(--spring);
+      z-index: 140;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0) scale(1);
     }
 
-    /* ==================== Responsive (iPhone / Android / Telegram WebView) ==================== */
+    /* ==================== Responsive (iPhone / Android / Telegram) ==================== */
     @media (max-width: 960px) {
       .workspace { grid-template-columns: 1fr; }
       .canvas-stage { min-height: 300px; }
@@ -1424,44 +1505,38 @@
     }
 
     @media (max-width: 680px) {
-      .app { gap: 16px; }
+      .app { gap: 15px; }
       .topbar { padding: 10px 12px; gap: 8px; flex-wrap: nowrap; }
       .brand { gap: 8px; }
       .brand-logo-wrap { width: 32px; height: 32px; }
       .brand-title { font-size: 15px; gap: 4px; }
       .brand-title span { font-size: 12.5px; }
-      .neural-badge { font-size: 10px; padding: 5px 9px; gap: 6px; letter-spacing: 0.01em; }
+      .neural-badge { font-size: 10px; padding: 5px 10px; gap: 6px; }
       .neural-dot { width: 5px; height: 5px; }
       .tab-btn { font-size: 11.5px; padding: 9px 6px; gap: 5px; }
       .tab-btn .label-long { display: none; }
       .stats-grid { grid-template-columns: 1fr; }
-      .dropzone { min-height: 250px; padding: 26px 14px; }
+      .dropzone { min-height: 245px; padding: 26px 14px; }
       .action-row { grid-template-columns: minmax(0, 1fr) auto; }
       .seg-preview-bg { width: 100% !important; max-width: 100%; }
       .seg-ai-mode { width: 100% !important; max-width: 220px; }
       .swatch { font-size: 10px; padding: 5px; }
       .swatch-preview { height: 28px; }
       .refine-panel { padding: 12px; }
-      .panel-head { margin-bottom: 16px; }
+      .panel-head { margin-bottom: 14px; }
     }
 
-    /* Compact single-row native iOS header on <= 480px */
     @media (max-width: 480px) {
       .topbar {
         flex-wrap: nowrap;
-        padding: 9px 11px;
+        padding: 9px 12px;
         gap: 6px;
         border-radius: 20px;
       }
       .brand-logo-wrap { width: 30px; height: 30px; }
       .brand-title { font-size: 14px; }
       .brand-title span { font-size: 12px; }
-      .neural-badge {
-        font-size: 9.5px;
-        padding: 4px 8px;
-        gap: 5px;
-        letter-spacing: 0;
-      }
+      .neural-badge { font-size: 10.5px; padding: 5px 9px; gap: 5px; }
       .tab-btn svg { width: 13px; height: 13px; }
       .tab-btn { font-size: 11px; padding: 9px 4px; gap: 4px; }
       .canvas-stage { min-height: 240px; padding: 10px; }
@@ -1474,7 +1549,6 @@
 
     @media (max-width: 360px) {
       .brand-title span { display: none; }
-      .neural-badge { font-size: 9.5px; padding: 4px 7px; }
     }
 
     @media (min-width: 681px) {
@@ -1506,7 +1580,8 @@
 
       <div class="neural-badge">
         <span class="neural-dot" aria-hidden="true"></span>
-        <span>Neural Engine · 4K Lossless</span>
+        <span class="text-desktop">Neural Engine · 4K Lossless</span>
+        <span class="text-mobile">Neural Engine</span>
       </div>
     </header>
 
@@ -1557,7 +1632,7 @@
                 <button class="seg-btn" type="button" data-ai-mode="express" id="btnModeExpress">Express</button>
               </div>
             </div>
-            <span class="helper-note" id="bgModeHint">Максимальная точность для кожи, рук, волос и сложных предметов</span>
+            <span class="helper-note" id="bgModeHint">Максимальная точность для шерсти, рук, волос и сложных текстур</span>
           </div>
 
           <input type="file" id="bgFileInput" class="file-input" accept="image/*" />
@@ -1623,7 +1698,7 @@
               </div>
             </div>
 
-            <!-- Contour Density + Magic Brush Studio Panel -->
+            <!-- Contour Density + Magic Brush Panel -->
             <div class="refine-panel">
               <div class="refine-block">
                 <div class="control-label">
@@ -1631,7 +1706,7 @@
                   <span class="control-value" id="valEdgeDensity">65%</span>
                 </div>
                 <input type="range" id="rangeEdgeDensity" min="0" max="100" value="65" aria-label="Плотность контура" />
-                <span class="helper-note" id="edgeHelperNote">Уплотняет полупрозрачные края рук и объектов, убирая фоновый ореол.</span>
+                <span class="helper-note" id="edgeHelperNote">Чистые края без островков и фонового ореола.</span>
               </div>
 
               <div class="refine-block">
@@ -1691,7 +1766,8 @@
                     <path d="M7 10l5 5 5-5"/>
                     <path d="M5 21h14"/>
                   </svg>
-                  Скачать PNG
+                  <span class="text-desktop">Скачать PNG</span>
+                  <span class="text-mobile">Сохранить</span>
                 </button>
               </div>
             </div>
@@ -1819,7 +1895,8 @@
                     <path d="M7 10l5 5 5-5"/>
                     <path d="M5 21h14"/>
                   </svg>
-                  Скачать PNG
+                  <span class="text-desktop">Скачать PNG</span>
+                  <span class="text-mobile">Сохранить</span>
                 </button>
                 <button type="button" class="btn btn-secondary js-share-btn" title="Поделиться ссылкой" aria-label="Поделиться ссылкой">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1953,7 +2030,8 @@
                   <path d="M7 10l5 5 5-5"/>
                   <path d="M5 21h14"/>
                 </svg>
-                Скачать
+                <span class="text-desktop">Скачать</span>
+                <span class="text-mobile">Сохранить</span>
               </button>
               <button type="button" class="btn btn-secondary js-share-btn" title="Поделиться ссылкой" aria-label="Поделиться ссылкой">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1981,7 +2059,12 @@
     </footer>
   </div>
 
+  <!-- Brush Cursor + Touch Magnifier Loupe -->
   <div class="brush-cursor" id="brushCursor" aria-hidden="true"></div>
+  <div class="brush-loupe" id="brushLoupe" aria-hidden="true">
+    <canvas id="brushLoupeCanvas" width="108" height="108"></canvas>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1996,7 +2079,6 @@
       const $ = (sel) => document.querySelector(sel);
       const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
-      // Force immediate GPU/RAM release for temporary offscreen canvases (crucial on iOS Safari)
       function releaseCanvas(canvas) {
         if (!canvas) return;
         try {
@@ -2050,12 +2132,72 @@
         setTimeout(() => URL.revokeObjectURL(url), 1600);
       }
 
+      // Native iOS / Android Share Sheet saver (opens "Save Image" to Photos in one tap!)
+      async function saveOrShareImageBlob(blob, filename, mimeType = "image/png") {
+        if (!blob) return;
+        if (isMobile && typeof File !== "undefined" && typeof navigator.share === "function") {
+          try {
+            const file = new File([blob], filename, { type: mimeType });
+            if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file] });
+              showToast("Сохранено");
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        triggerDownload(blob, filename);
+        showToast(isMobile ? "Файл готов" : "Файл сохранён");
+      }
+
       function withTimeout(promise, ms, message) {
         let timer;
         const timeoutPromise = new Promise((_, reject) => {
           timer = setTimeout(() => reject(new Error(message)), ms);
         });
         return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timer));
+      }
+
+      // Promise that rejects only if no response/progress arrives for `idleMs`
+      function withIdleTimeout(executor, idleMs, message) {
+        return new Promise((resolve, reject) => {
+          let settled = false;
+          let timer = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              reject(new Error(message));
+            }
+          }, idleMs);
+
+          const touch = () => {
+            if (settled) return;
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              if (!settled) {
+                settled = true;
+                reject(new Error(message));
+              }
+            }, idleMs);
+          };
+
+          Promise.resolve()
+            .then(() => executor(touch))
+            .then((val) => {
+              if (!settled) {
+                settled = true;
+                clearTimeout(timer);
+                resolve(val);
+              }
+            })
+            .catch((err) => {
+              if (!settled) {
+                settled = true;
+                clearTimeout(timer);
+                reject(err);
+              }
+            });
+        });
       }
 
       function decodeFloat16(h) {
@@ -2176,7 +2318,7 @@
         probe.src = "./vanta-logo.png";
       })();
 
-      /* ----------------------------- Share Button ----------------------------- */
+      /* ----------------------------- Share Link Button ----------------------------- */
       async function copyShareLink() {
         const url = window.location.href;
         try {
@@ -2197,7 +2339,7 @@
       }
       $$(".js-share-btn").forEach((btn) => btn.addEventListener("click", copyShareLink));
 
-      /* ----------------------------- Linear / Apple Spotlight Cursor ----------------------------- */
+      /* ----------------------------- Desktop Spotlight Cursor ----------------------------- */
       const rootStyle = document.documentElement.style;
       const cards = $$(".glass-card");
       let spotRaf = null;
@@ -2274,7 +2416,7 @@
       window.addEventListener("dragover", (e) => e.preventDefault());
       window.addEventListener("drop", (e) => e.preventDefault());
 
-      /* ----------------------------- Tabs ----------------------------- */
+      /* ----------------------------- Liquid Glass Pill Tabs ----------------------------- */
       let activeTab = "bg";
       const tabButtons = $$(".tab-btn");
       const tabIndicator = $("#tabIndicator");
@@ -2292,7 +2434,7 @@
         activeTab = id;
         tabButtons.forEach((btn) => btn.setAttribute("aria-selected", String(btn.dataset.tab === id)));
         $$(".tab-panel").forEach((panel) => panel.classList.toggle("active", panel.id === `panel-${id}`));
-        if (id !== "bg") hideBrushCursor();
+        if (id !== "bg") hideBrushOverlays();
         updateIndicator();
         if (id === "mockup") scheduleMockupRender();
       }
@@ -2321,10 +2463,12 @@
       });
 
       /* ===================================================================
-         TAB 1: DUAL-ENGINE AI BACKGROUND REMOVAL
-                - Desktop (!isMobile): @huggingface/transformers (BiRefNet / RMBG)
-                - Mobile (isMobile):   @imgly/background-removal@1.7.0 (isnet_quint8,
-                                       single-threaded, max 1280px, strict RAM cleanup)
+         TAB 1: NEXT-GEN AI BACKGROUND REMOVAL
+                - Desktop: BiRefNet-1024 (WebGPU) -> BiRefNet-512 -> RMBG-1.4
+                - Mobile:  RMBG-1.4 (q8, WASM, 1024px) -> 12s idle fallback -> isnet_quint8
+                - Connected Components Island Removal (256x256 BFS, keep > 4% of main)
+                - Multi-source BFS Color Decontamination (removes fur/hair halos)
+                - Alpha Curve + Empty-Frame Guard + Magic Brush w/ Touch Offset & 2x Loupe
          =================================================================== */
       const HF_CDNS = [
         "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1",
@@ -2335,6 +2479,7 @@
         "https://unpkg.com/@imgly/background-removal@1.7.0?module",
       ];
       const CDN_TIMEOUT_MS = 8000;
+      const MOBILE_RMBG_IDLE_MS = 12000;
       const PROCESS_TIMEOUT_MS = 65000;
 
       const bgState = {
@@ -2358,8 +2503,9 @@
         hasResult: false,
         imgW: 0,
         imgH: 0,
-        origRgba: null,
-        rawAlpha: null,
+        origRgba: null,        // Original pristine RGB (used by Restore brush)
+        decontamRgba: null,    // Halo-free color-decontaminated RGB (used for cutout display/export)
+        rawAlpha: null,        // Island-cleaned & normalized neural alpha (0..255)
         curveLut: new Uint8Array(256),
         overrideAlpha: null,
         overrideWeight: null,
@@ -2370,7 +2516,7 @@
         hasEdits: false,
         isPainting: false,
         lastPaintPt: null,
-        elapsedLabel: "",
+        previewBg: "checker",
       };
 
       const bgDropzone = $("#bgDropzone");
@@ -2398,21 +2544,23 @@
       const valBrushMode = $("#valBrushMode");
       const btnResetEdits = $("#btnResetEdits");
       const brushCursor = $("#brushCursor");
+      const brushLoupe = $("#brushLoupe");
+      const brushLoupeCanvas = $("#brushLoupeCanvas");
+      const brushLoupeCtx = brushLoupeCanvas.getContext("2d");
       const btnModeUltra = $("#btnModeUltra");
 
       function syncBgModeUI() {
         if (isMobile) {
           bgState.mode = "express";
           btnModeUltra.disabled = true;
-          btnModeUltra.title = "Доступно на компьютере";
         }
         $$("[data-ai-mode]").forEach((b) => {
           b.classList.toggle("active", b.dataset.aiMode === bgState.mode);
         });
         bgModeHint.textContent = isMobile
-          ? "Быстрый мобильный режим без потери качества контура"
+          ? "Точное удаление фона и чистые края для шерсти и деталей"
           : bgState.mode === "ultra"
-            ? "Максимальная точность для кожи, рук, волос и сложных предметов"
+            ? "Максимальная точность для шерсти, рук, волос и сложных текстур"
             : "Ускоренная обработка с сохранением чёткого контура";
       }
       syncBgModeUI();
@@ -2431,13 +2579,239 @@
       $$("[data-preview-bg]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const mode = btn.dataset.previewBg;
+          bgState.previewBg = mode;
           $$("[data-preview-bg]").forEach((b) => b.classList.toggle("active", b === btn));
           compareStage.classList.remove("checker", "solid-dark", "solid-white");
           compareStage.classList.add(mode);
         });
       });
 
-      /* -------- Alpha Curve LUT (density 0 = raw; 65 = <35->0, >140->255) -------- */
+      /* -------- 1. Connected Components / Island Removal (256x256 BFS) -------- */
+      function removeSmallIslands(rawAlpha, W, H) {
+        const scale = Math.min(1, 256 / Math.max(W, H));
+        const sw = Math.max(8, Math.round(W * scale));
+        const sh = Math.max(8, Math.round(H * scale));
+        const sCount = sw * sh;
+
+        let sCanvas = null, sOut = null, keepCanvas = null, fullCanvas = null;
+        try {
+          sCanvas = document.createElement("canvas");
+          sCanvas.width = W;
+          sCanvas.height = H;
+          const sctx = sCanvas.getContext("2d");
+          const sImg = sctx.createImageData(W, H);
+          const sd = sImg.data;
+          for (let i = 0; i < W * H; i++) {
+            const a = rawAlpha[i];
+            const p = i * 4;
+            sd[p] = a; sd[p + 1] = a; sd[p + 2] = a; sd[p + 3] = 255;
+          }
+          sctx.putImageData(sImg, 0, 0);
+
+          sOut = document.createElement("canvas");
+          sOut.width = sw;
+          sOut.height = sh;
+          const octx = sOut.getContext("2d", { willReadFrequently: true });
+          octx.imageSmoothingEnabled = true;
+          octx.imageSmoothingQuality = "medium";
+          octx.drawImage(sCanvas, 0, 0, sw, sh);
+          releaseCanvas(sCanvas);
+          sCanvas = null;
+
+          const smallData = octx.getImageData(0, 0, sw, sh).data;
+          const fg = new Uint8Array(sCount);
+          for (let i = 0; i < sCount; i++) {
+            fg[i] = smallData[i * 4] >= 64 ? 1 : 0;
+          }
+
+          const labels = new Int32Array(sCount);
+          const areas = [0];
+          const queue = new Int32Array(sCount);
+          let curLabel = 0;
+          let maxArea = 0;
+
+          for (let i = 0; i < sCount; i++) {
+            if (!fg[i] || labels[i] !== 0) continue;
+            curLabel++;
+            let area = 0;
+            let head = 0, tail = 0;
+            labels[i] = curLabel;
+            queue[tail++] = i;
+
+            while (head < tail) {
+              const idx = queue[head++];
+              area++;
+              const x = idx % sw;
+              const y = (idx - x) / sw;
+
+              if (x > 0) {
+                const n = idx - 1;
+                if (fg[n] && labels[n] === 0) { labels[n] = curLabel; queue[tail++] = n; }
+              }
+              if (x < sw - 1) {
+                const n = idx + 1;
+                if (fg[n] && labels[n] === 0) { labels[n] = curLabel; queue[tail++] = n; }
+              }
+              if (y > 0) {
+                const n = idx - sw;
+                if (fg[n] && labels[n] === 0) { labels[n] = curLabel; queue[tail++] = n; }
+              }
+              if (y < sh - 1) {
+                const n = idx + sw;
+                if (fg[n] && labels[n] === 0) { labels[n] = curLabel; queue[tail++] = n; }
+              }
+            }
+
+            areas.push(area);
+            if (area > maxArea) maxArea = area;
+          }
+
+          if (maxArea === 0 || maxArea < sCount * 0.005) return rawAlpha;
+
+          const minKeepArea = Math.max(8, maxArea * 0.04);
+          const keep = new Uint8Array(sCount);
+          for (let i = 0; i < sCount; i++) {
+            const lbl = labels[i];
+            if (lbl > 0 && areas[lbl] >= minKeepArea) keep[i] = 1;
+          }
+
+          // Dilate keep mask by 2px so wispy fur & whiskers right next to main subject remain untouched
+          const dilated = new Uint8Array(sCount);
+          const rad = 2;
+          for (let y = 0; y < sh; y++) {
+            const y0 = Math.max(0, y - rad);
+            const y1 = Math.min(sh - 1, y + rad);
+            for (let x = 0; x < sw; x++) {
+              if (!keep[y * sw + x]) continue;
+              const x0 = Math.max(0, x - rad);
+              const x1 = Math.min(sw - 1, x + rad);
+              for (let ny = y0; ny <= y1; ny++) {
+                const row = ny * sw;
+                for (let nx = x0; nx <= x1; nx++) dilated[row + nx] = 1;
+              }
+            }
+          }
+
+          keepCanvas = document.createElement("canvas");
+          keepCanvas.width = sw;
+          keepCanvas.height = sh;
+          const kctx = keepCanvas.getContext("2d");
+          const kImg = kctx.createImageData(sw, sh);
+          const kd = kImg.data;
+          for (let i = 0; i < sCount; i++) {
+            const v = dilated[i] ? 255 : 0;
+            const p = i * 4;
+            kd[p] = v; kd[p + 1] = v; kd[p + 2] = v; kd[p + 3] = 255;
+          }
+          kctx.putImageData(kImg, 0, 0);
+
+          fullCanvas = document.createElement("canvas");
+          fullCanvas.width = W;
+          fullCanvas.height = H;
+          const fctx = fullCanvas.getContext("2d", { willReadFrequently: true });
+          fctx.imageSmoothingEnabled = true;
+          fctx.imageSmoothingQuality = "high";
+          fctx.drawImage(keepCanvas, 0, 0, W, H);
+          const fullKeep = fctx.getImageData(0, 0, W, H).data;
+
+          const cleaned = new Uint8ClampedArray(W * H);
+          for (let i = 0; i < W * H; i++) {
+            const k = fullKeep[i * 4];
+            cleaned[i] = k < 16 ? 0 : k > 238 ? rawAlpha[i] : Math.round((rawAlpha[i] * k) / 255);
+          }
+          return cleaned;
+        } finally {
+          releaseCanvas(sCanvas);
+          releaseCanvas(sOut);
+          releaseCanvas(keepCanvas);
+          releaseCanvas(fullCanvas);
+        }
+      }
+
+      /* -------- 2. Fast Multi-Source BFS Color Decontamination (removes background halos) -------- */
+      function decontaminateEdges(origRgba, alphaArr, W, H) {
+        const count = W * H;
+        const out = new Uint8ClampedArray(origRgba);
+
+        const dist = new Int16Array(count);
+        dist.fill(-1);
+        const queue = new Int32Array(count);
+        const nearestIdx = new Int32Array(count);
+        let head = 0, tail = 0;
+
+        // Seed BFS with solid interior boundary pixels (alpha >= 240 bordering alpha < 240)
+        for (let y = 0; y < H; y++) {
+          const row = y * W;
+          for (let x = 0; x < W; x++) {
+            const i = row + x;
+            if (alphaArr[i] < 240) continue;
+            const bordersEdge =
+              (x > 0 && alphaArr[i - 1] < 240) ||
+              (x < W - 1 && alphaArr[i + 1] < 240) ||
+              (y > 0 && alphaArr[i - W] < 240) ||
+              (y < H - 1 && alphaArr[i + W] < 240);
+            if (bordersEdge) {
+              dist[i] = 0;
+              nearestIdx[i] = i;
+              queue[tail++] = i;
+            }
+          }
+        }
+
+        if (tail === 0) return out;
+
+        const maxDist = 14;
+        while (head < tail) {
+          const idx = queue[head++];
+          const d = dist[idx];
+          if (d >= maxDist) continue;
+          const x = idx % W;
+          const y = (idx - x) / W;
+          const src = nearestIdx[idx];
+
+          if (x > 0) {
+            const n = idx - 1;
+            if (dist[n] === -1 && alphaArr[n] > 0 && alphaArr[n] < 240) {
+              dist[n] = d + 1; nearestIdx[n] = src; queue[tail++] = n;
+            }
+          }
+          if (x < W - 1) {
+            const n = idx + 1;
+            if (dist[n] === -1 && alphaArr[n] > 0 && alphaArr[n] < 240) {
+              dist[n] = d + 1; nearestIdx[n] = src; queue[tail++] = n;
+            }
+          }
+          if (y > 0) {
+            const n = idx - W;
+            if (dist[n] === -1 && alphaArr[n] > 0 && alphaArr[n] < 240) {
+              dist[n] = d + 1; nearestIdx[n] = src; queue[tail++] = n;
+            }
+          }
+          if (y < H - 1) {
+            const n = idx + W;
+            if (dist[n] === -1 && alphaArr[n] > 0 && alphaArr[n] < 240) {
+              dist[n] = d + 1; nearestIdx[n] = src; queue[tail++] = n;
+            }
+          }
+        }
+
+        // Replace RGB on semi-transparent boundary pixels with nearest solid object color
+        for (let i = 0; i < count; i++) {
+          const a = alphaArr[i];
+          if (a <= 0 || a >= 240) continue;
+          if (dist[i] <= 0) continue;
+          const srcP = nearestIdx[i] * 4;
+          const dstP = i * 4;
+          const mix = 1 - Math.pow(a / 240, 1.8);
+          out[dstP] = Math.round(origRgba[dstP] * (1 - mix) + origRgba[srcP] * mix);
+          out[dstP + 1] = Math.round(origRgba[dstP + 1] * (1 - mix) + origRgba[srcP + 1] * mix);
+          out[dstP + 2] = Math.round(origRgba[dstP + 2] * (1 - mix) + origRgba[srcP + 2] * mix);
+        }
+
+        return out;
+      }
+
+      /* -------- Alpha Curve LUT -------- */
       function buildAlphaLut(density) {
         const s = Math.max(0, Math.min(100, density));
         const lut = bgState.curveLut;
@@ -2469,7 +2843,7 @@
 
       function renderMaskedResult({ allowAutoGuard = false } = {}) {
         if (!bgState.hasResult || !bgState.outImageData) return false;
-        const { origRgba, rawAlpha, overrideAlpha, overrideWeight, outImageData } = bgState;
+        const { origRgba, decontamRgba, rawAlpha, overrideAlpha, overrideWeight, outImageData } = bgState;
         const count = bgState.imgW * bgState.imgH;
 
         let autoBypassed = false;
@@ -2495,13 +2869,19 @@
           const p = i * 4;
           const baseA = curveLut[rawAlpha[i]];
           const ow = overrideWeight[i];
-          const finalA = ow === 0
-            ? baseA
-            : ((baseA * (255 - ow) + overrideAlpha[i] * ow + 127) / 255) | 0;
-          dst[p] = origRgba[p];
-          dst[p + 1] = origRgba[p + 1];
-          dst[p + 2] = origRgba[p + 2];
-          dst[p + 3] = finalA;
+          if (ow === 0) {
+            dst[p] = decontamRgba[p];
+            dst[p + 1] = decontamRgba[p + 1];
+            dst[p + 2] = decontamRgba[p + 2];
+            dst[p + 3] = baseA;
+          } else {
+            const inv = 255 - ow;
+            // Blend decontaminated RGB smoothly back toward pristine origRgba where user painted Restore
+            dst[p] = ((decontamRgba[p] * inv + origRgba[p] * ow + 127) / 255) | 0;
+            dst[p + 1] = ((decontamRgba[p + 1] * inv + origRgba[p + 1] * ow + 127) / 255) | 0;
+            dst[p + 2] = ((decontamRgba[p + 2] * inv + origRgba[p + 2] * ow + 127) / 255) | 0;
+            dst[p + 3] = ((baseA * inv + overrideAlpha[i] * ow + 127) / 255) | 0;
+          }
         }
         bgResultCtx.putImageData(outImageData, 0, 0);
         return autoBypassed;
@@ -2512,7 +2892,7 @@
         const val = Number(rangeEdgeDensity.value);
         bgState.edgeDensity = val;
         valEdgeDensity.textContent = `${val}%`;
-        edgeHelperNote.textContent = "Уплотняет полупрозрачные края рук и объектов, убирая фоновый ореол.";
+        edgeHelperNote.textContent = "Чистые края без островков и фонового ореола.";
         buildAlphaLut(val);
         if (!edgeRaf) {
           edgeRaf = requestAnimationFrame(() => {
@@ -2522,7 +2902,7 @@
         }
       });
 
-      /* -------- Before/After Split & Magic Brush -------- */
+      /* -------- Before/After Split & Magic Brush with Touch Offset + 2x Loupe -------- */
       function setSplit(pct) {
         const clamped = Math.max(0, Math.min(100, pct));
         bgState.split = clamped;
@@ -2530,7 +2910,10 @@
         compareHandle.setAttribute("aria-valuenow", String(Math.round(clamped)));
       }
 
-      function hideBrushCursor() { brushCursor.classList.remove("visible"); }
+      function hideBrushOverlays() {
+        brushCursor.classList.remove("visible");
+        brushLoupe.classList.remove("visible");
+      }
 
       function updateBrushCursorStyle() {
         brushCursor.style.width = `${bgState.brushSize}px`;
@@ -2548,7 +2931,7 @@
         brushControlsRow.style.display = isBrush ? "flex" : "none";
         valBrushMode.textContent = mode === "restore" ? "Восстановление" : mode === "erase" ? "Ластик" : "Сравнение";
         updateBrushCursorStyle();
-        if (!isBrush) hideBrushCursor();
+        if (!isBrush) hideBrushOverlays();
       }
 
       $$("#brushModeSeg [data-brush-mode]").forEach((btn) => {
@@ -2581,6 +2964,61 @@
         };
       }
 
+      function drawLoupe(clientX, clientY, targetX, targetY) {
+        const size = 108;
+        const zoom = 2;
+        const lctx = brushLoupeCtx;
+        const pt = clientToCanvasPoint(targetX, targetY);
+        if (!pt) return;
+
+        // Place loupe above the target point, safely clamped inside viewport
+        const lx = Math.max(size / 2 + 8, Math.min(window.innerWidth - size / 2 - 8, targetX));
+        const desiredY = targetY - 82;
+        const ly = desiredY < size / 2 + 12 ? targetY + 86 : desiredY;
+        brushLoupe.style.left = `${lx}px`;
+        brushLoupe.style.top = `${ly}px`;
+        brushLoupe.classList.add("visible");
+
+        // Backdrop inside loupe matches selected preview background
+        lctx.clearRect(0, 0, size, size);
+        if (bgState.previewBg === "solid-white") {
+          lctx.fillStyle = "#F4F5F7";
+          lctx.fillRect(0, 0, size, size);
+        } else if (bgState.previewBg === "solid-dark") {
+          lctx.fillStyle = "#0B0C0E";
+          lctx.fillRect(0, 0, size, size);
+        } else {
+          lctx.fillStyle = "#111317";
+          lctx.fillRect(0, 0, size, size);
+          lctx.fillStyle = "#22252C";
+          const cell = 12;
+          for (let y = 0; y < size; y += cell) {
+            for (let x = 0; x < size; x += cell) {
+              if (((x / cell) + (y / cell)) % 2 === 0) lctx.fillRect(x, y, cell, cell);
+            }
+          }
+        }
+
+        const sampleHalf = (size / (2 * zoom)) * pt.scale;
+        lctx.imageSmoothingEnabled = true;
+        lctx.drawImage(
+          bgResultCanvas,
+          pt.x - sampleHalf, pt.y - sampleHalf, sampleHalf * 2, sampleHalf * 2,
+          0, 0, size, size
+        );
+
+        // Scaled brush ring inside loupe
+        const ringR = Math.min(size / 2 - 4, (bgState.brushSize / 2) * zoom);
+        lctx.beginPath();
+        lctx.arc(size / 2, size / 2, ringR, 0, Math.PI * 2);
+        lctx.strokeStyle = "rgba(255, 255, 255, 0.95)";
+        lctx.lineWidth = 1.5;
+        if (bgState.brushMode === "erase") lctx.setLineDash([4, 3]);
+        else lctx.setLineDash([]);
+        lctx.stroke();
+        lctx.setLineDash([]);
+      }
+
       function paintDab(cx, cy, radiusImg, isRestore) {
         const w = bgState.imgW;
         const h = bgState.imgH;
@@ -2592,7 +3030,7 @@
 
         const r2 = radiusImg * radiusImg;
         const target = isRestore ? 255 : 0;
-        const { origRgba, rawAlpha, overrideAlpha, overrideWeight, curveLut, outImageData } = bgState;
+        const { origRgba, decontamRgba, rawAlpha, overrideAlpha, overrideWeight, curveLut, outImageData } = bgState;
         const dst = outImageData.data;
 
         for (let y = minY; y <= maxY; y++) {
@@ -2620,9 +3058,9 @@
             overrideWeight[idx] = Math.round(nextW * 255);
 
             const p = idx * 4;
-            dst[p] = origRgba[p];
-            dst[p + 1] = origRgba[p + 1];
-            dst[p + 2] = origRgba[p + 2];
+            dst[p] = Math.round(decontamRgba[p] * (1 - nextW) + origRgba[p] * nextW);
+            dst[p + 1] = Math.round(decontamRgba[p + 1] * (1 - nextW) + origRgba[p + 1] * nextW);
+            dst[p + 2] = Math.round(decontamRgba[p + 2] * (1 - nextW) + origRgba[p + 2] * nextW);
             dst[p + 3] = Math.round(baseA * (1 - nextW) + overrideAlpha[idx] * nextW);
           }
         }
@@ -2630,8 +3068,8 @@
         bgResultCtx.putImageData(outImageData, 0, 0, minX, minY, maxX - minX + 1, maxY - minY + 1);
       }
 
-      function paintStrokeTo(clientX, clientY) {
-        const pt = clientToCanvasPoint(clientX, clientY);
+      function paintStrokeTo(targetX, targetY) {
+        const pt = clientToCanvasPoint(targetX, targetY);
         if (!pt) return;
         const radiusImg = Math.max(2, (bgState.brushSize / 2) * pt.scale);
         const isRestore = bgState.brushMode === "restore";
@@ -2663,6 +3101,14 @@
         setSplit(((clientX - rect.left) / rect.width) * 100);
       }
 
+      function getBrushTarget(e) {
+        // Offset drawing point 46px above fingertip on touch devices so finger never covers work area
+        return {
+          tx: e.clientX,
+          ty: e.pointerType === "touch" ? e.clientY - 46 : e.clientY,
+        };
+      }
+
       compareStage.addEventListener("pointerdown", (e) => {
         if (!bgState.hasResult) return;
         compareStage.setPointerCapture(e.pointerId);
@@ -2670,13 +3116,15 @@
           draggingCompare = true;
           updateSplitFromClientX(e.clientX);
         } else {
+          const { tx, ty } = getBrushTarget(e);
           bgState.isPainting = true;
           bgState.lastPaintPt = null;
           updateBrushCursorStyle();
-          brushCursor.style.left = `${e.clientX}px`;
-          brushCursor.style.top = `${e.clientY}px`;
+          brushCursor.style.left = `${tx}px`;
+          brushCursor.style.top = `${ty}px`;
           brushCursor.classList.add("visible");
-          paintStrokeTo(e.clientX, e.clientY);
+          paintStrokeTo(tx, ty);
+          if (e.pointerType === "touch") drawLoupe(e.clientX, e.clientY, tx, ty);
         }
       });
 
@@ -2685,13 +3133,17 @@
         if (bgState.brushMode === "compare") {
           if (draggingCompare) updateSplitFromClientX(e.clientX);
         } else {
+          const { tx, ty } = getBrushTarget(e);
           if (e.pointerType !== "touch" || bgState.isPainting) {
             updateBrushCursorStyle();
-            brushCursor.style.left = `${e.clientX}px`;
-            brushCursor.style.top = `${e.clientY}px`;
+            brushCursor.style.left = `${tx}px`;
+            brushCursor.style.top = `${ty}px`;
             brushCursor.classList.add("visible");
           }
-          if (bgState.isPainting) paintStrokeTo(e.clientX, e.clientY);
+          if (bgState.isPainting) {
+            paintStrokeTo(tx, ty);
+            if (e.pointerType === "touch") drawLoupe(e.clientX, e.clientY, tx, ty);
+          }
         }
       });
 
@@ -2700,12 +3152,12 @@
           draggingCompare = false;
           bgState.isPainting = false;
           bgState.lastPaintPt = null;
-          if (e.pointerType === "touch") hideBrushCursor();
+          if (e.pointerType === "touch") hideBrushOverlays();
         });
       });
 
       compareStage.addEventListener("pointerleave", () => {
-        if (!bgState.isPainting) hideBrushCursor();
+        if (!bgState.isPainting) hideBrushOverlays();
       });
 
       compareHandle.addEventListener("keydown", (e) => {
@@ -2714,111 +3166,12 @@
         if (e.key === "ArrowRight") { e.preventDefault(); setSplit(bgState.split + 3); }
       });
 
-      /* -------- MOBILE ENGINE: @imgly/background-removal@1.7.0 (isnet_quint8, single-threaded) -------- */
-      async function loadImglyLib() {
-        if (bgState.imglyPromise) return bgState.imglyPromise;
-        bgState.imglyPromise = (async () => {
-          let lastErr = null;
-          for (const url of IMGLY_CDNS) {
-            try {
-              const mod = await withTimeout(
-                import(/* @vite-ignore */ url),
-                CDN_TIMEOUT_MS,
-                "Таймаут подключения"
-              );
-              if (mod && (mod.removeBackground || mod.default)) return mod;
-            } catch (err) {
-              lastErr = err;
-            }
-          }
-          throw lastErr || new Error("Сервер обработки недоступен");
-        })();
-
-        try {
-          return await bgState.imglyPromise;
-        } catch (err) {
-          bgState.imglyPromise = null;
-          throw err;
-        }
-      }
-
-      async function runMobileEngine(inputBlob, W, H, isStale) {
-        const mod = await loadImglyLib();
-        if (isStale()) return null;
-        const removeBackground = mod.removeBackground || mod.default;
-
-        const progressMap = new Map();
-        const resultBlob = await withTimeout(
-          removeBackground(inputBlob, {
-            model: "isnet_quint8",
-            device: "cpu",
-            proxyToWorker: false,
-            output: { format: "image/png", quality: 1, type: "foreground" },
-            progress: (key, current, total) => {
-              if (isStale() || !total || total <= 0) return;
-              progressMap.set(key, { current, total });
-              let sumCur = 0, sumTot = 0;
-              progressMap.forEach((v) => { sumCur += v.current; sumTot += v.total; });
-              const ratio = Math.min(1, sumCur / sumTot);
-              if (String(key).includes("compute")) {
-                bgProgressText.textContent = "Обработка в высоком качестве…";
-                setDeterminateProgress(58 + ratio * 34);
-              } else {
-                bgProgressText.textContent = "Подготовка Neural Engine…";
-                setDeterminateProgress(8 + ratio * 48);
-              }
-            },
-          }),
-          PROCESS_TIMEOUT_MS,
-          "Превышено время ожидания. Попробуйте ещё раз."
-        );
-
-        if (isStale()) return null;
-
-        // Decode foreground PNG alpha channel strictly into rawAlpha & release temp resources immediately
-        const tempUrl = URL.createObjectURL(resultBlob);
-        let tmpCanvas = null;
-        try {
-          const outImg = await new Promise((resolve, reject) => {
-            const img = new Image();
-            img.onload = () => resolve(img);
-            img.onerror = () => reject(new Error("Не удалось обработать результат"));
-            img.src = tempUrl;
-          });
-          if (isStale()) return null;
-
-          tmpCanvas = document.createElement("canvas");
-          tmpCanvas.width = W;
-          tmpCanvas.height = H;
-          const tctx = tmpCanvas.getContext("2d", { willReadFrequently: true });
-          tctx.imageSmoothingEnabled = true;
-          tctx.imageSmoothingQuality = "high";
-          tctx.drawImage(outImg, 0, 0, W, H);
-          const data = tctx.getImageData(0, 0, W, H).data;
-
-          const count = W * H;
-          const rawAlpha = new Uint8ClampedArray(count);
-          let maxA = 0;
-          for (let i = 0; i < count; i++) {
-            const a = data[i * 4 + 3];
-            rawAlpha[i] = a;
-            if (a > maxA) maxA = a;
-          }
-          outImg.src = "";
-          if (maxA === 0) throw new Error("Пустая маска от модели");
-          return rawAlpha;
-        } finally {
-          URL.revokeObjectURL(tempUrl);
-          releaseCanvas(tmpCanvas);
-        }
-      }
-
-      /* -------- DESKTOP ENGINE: @huggingface/transformers (BiRefNet / RMBG) -------- */
+      /* -------- Loaders: @huggingface/transformers & @imgly fallback -------- */
       async function detectWebGPU() {
         if (bgState.webgpuInfo?.checked) return bgState.webgpuInfo.supported;
         let supported = false;
         try {
-          if (navigator.gpu) {
+          if (!isMobile && navigator.gpu) {
             const adapter = await navigator.gpu.requestAdapter();
             if (adapter && (adapter.limits?.maxStorageBuffersPerShaderStage || 0) >= 8) {
               supported = true;
@@ -2867,7 +3220,34 @@
         }
       }
 
-      function getModelPlan(mode, hasWebGPU) {
+      async function loadImglyLib() {
+        if (bgState.imglyPromise) return bgState.imglyPromise;
+        bgState.imglyPromise = (async () => {
+          let lastErr = null;
+          for (const url of IMGLY_CDNS) {
+            try {
+              const mod = await withTimeout(
+                import(/* @vite-ignore */ url),
+                CDN_TIMEOUT_MS,
+                "Таймаут подключения"
+              );
+              if (mod && (mod.removeBackground || mod.default)) return mod;
+            } catch (err) {
+              lastErr = err;
+            }
+          }
+          throw lastErr || new Error("Сервер обработки недоступен");
+        })();
+
+        try {
+          return await bgState.imglyPromise;
+        } catch (err) {
+          bgState.imglyPromise = null;
+          throw err;
+        }
+      }
+
+      function getDesktopModelPlan(mode, hasWebGPU) {
         if (mode === "ultra") {
           const list = [];
           if (hasWebGPU) {
@@ -3122,10 +3502,7 @@
           for (let i = 0; i < count; i++) {
             const a = norm[i];
             const p = i * 4;
-            sd[p] = a;
-            sd[p + 1] = a;
-            sd[p + 2] = a;
-            sd[p + 3] = 255;
+            sd[p] = a; sd[p + 1] = a; sd[p + 2] = a; sd[p + 3] = 255;
           }
           sctx.putImageData(sImg, 0, 0);
 
@@ -3139,9 +3516,7 @@
           const fd = fctx.getImageData(0, 0, targetW, targetH).data;
 
           const alphaOut = new Uint8ClampedArray(targetW * targetH);
-          for (let i = 0; i < alphaOut.length; i++) {
-            alphaOut[i] = fd[i * 4];
-          }
+          for (let i = 0; i < alphaOut.length; i++) alphaOut[i] = fd[i * 4];
           return alphaOut;
         } finally {
           releaseCanvas(maskSmall);
@@ -3149,14 +3524,10 @@
         }
       }
 
-      async function runDesktopEngine(srcCanvas, W, H, isStale) {
-        const hasWebGPU = await detectWebGPU();
+      async function runTransformersPlan(plan, srcCanvas, W, H, isStale, idleTimeoutMs) {
+        const lib = await withTimeout(loadTransformersLib(), idleTimeoutMs, "Таймаут подключения");
         if (isStale()) return null;
 
-        const lib = await loadTransformersLib();
-        if (isStale()) return null;
-
-        const plan = getModelPlan(bgState.mode, hasWebGPU);
         const progressMap = new Map();
         const ordered = [...plan];
         const loadedIdx = ordered.findIndex((p) => p.key === bgState.loadedModelKey && bgState.loadedModel);
@@ -3174,23 +3545,25 @@
             if (bgState.loadedModelKey !== spec.key || !bgState.loadedModel) {
               await disposeLoadedModel();
               bgProgressText.textContent = "Подготовка Neural Engine…";
-              const model = await withTimeout(
-                lib.AutoModel.from_pretrained(spec.id, {
-                  ...spec.opts,
-                  progress_callback: (evt) => {
-                    if (isStale() || !evt) return;
-                    if (evt.status === "progress" && evt.file && evt.total > 0) {
-                      progressMap.set(evt.file, { loaded: evt.loaded || 0, total: evt.total });
-                      let sumL = 0, sumT = 0;
-                      progressMap.forEach((v) => { sumL += v.loaded; sumT += v.total; });
-                      const ratio = Math.min(1, sumL / sumT);
-                      bgProgressText.textContent = "Подготовка Neural Engine…";
-                      setDeterminateProgress(8 + ratio * 66);
-                    }
-                  },
-                }),
-                PROCESS_TIMEOUT_MS,
-                "Превышено время ожидания. Проверьте соединение или выберите режим Express."
+              const model = await withIdleTimeout(
+                (touch) =>
+                  lib.AutoModel.from_pretrained(spec.id, {
+                    ...spec.opts,
+                    progress_callback: (evt) => {
+                      if (isStale() || !evt) return;
+                      touch();
+                      if (evt.status === "progress" && evt.file && evt.total > 0) {
+                        progressMap.set(evt.file, { loaded: evt.loaded || 0, total: evt.total });
+                        let sumL = 0, sumT = 0;
+                        progressMap.forEach((v) => { sumL += v.loaded; sumT += v.total; });
+                        const ratio = Math.min(1, sumL / sumT);
+                        bgProgressText.textContent = "Подготовка Neural Engine…";
+                        setDeterminateProgress(8 + ratio * 64);
+                      }
+                    },
+                  }),
+                idleTimeoutMs,
+                "Таймаут ответа движка"
               );
               if (isStale()) {
                 try { if (typeof model.dispose === "function") await model.dispose(); } catch { /* ignore */ }
@@ -3202,7 +3575,7 @@
             }
 
             bgProgressText.textContent = "Обработка в высоком качестве…";
-            setDeterminateProgress(78);
+            setDeterminateProgress(76);
 
             inputTensor = buildInputTensor(lib, srcCanvas, spec);
             const inputName =
@@ -3213,7 +3586,7 @@
             outputs = await withTimeout(
               bgState.loadedModel({ [inputName]: inputTensor }),
               PROCESS_TIMEOUT_MS,
-              "Превышено время обработки. Попробуйте режим Express."
+              "Превышено время обработки"
             );
             if (isStale()) return null;
 
@@ -3236,11 +3609,82 @@
         throw lastErr || new Error("Не удалось выполнить сегментацию");
       }
 
+      async function runImglyFallback(inputBlob, W, H, isStale) {
+        const mod = await loadImglyLib();
+        if (isStale()) return null;
+        const removeBackground = mod.removeBackground || mod.default;
+
+        const progressMap = new Map();
+        const resultBlob = await withTimeout(
+          removeBackground(inputBlob, {
+            model: "isnet_quint8",
+            device: "cpu",
+            proxyToWorker: false,
+            output: { format: "image/png", quality: 1, type: "foreground" },
+            progress: (key, current, total) => {
+              if (isStale() || !total || total <= 0) return;
+              progressMap.set(key, { current, total });
+              let sumCur = 0, sumTot = 0;
+              progressMap.forEach((v) => { sumCur += v.current; sumTot += v.total; });
+              const ratio = Math.min(1, sumCur / sumTot);
+              if (String(key).includes("compute")) {
+                bgProgressText.textContent = "Обработка в высоком качестве…";
+                setDeterminateProgress(58 + ratio * 30);
+              } else {
+                bgProgressText.textContent = "Подготовка Neural Engine…";
+                setDeterminateProgress(8 + ratio * 48);
+              }
+            },
+          }),
+          PROCESS_TIMEOUT_MS,
+          "Превышено время ожидания. Попробуйте ещё раз."
+        );
+
+        if (isStale()) return null;
+
+        const tempUrl = URL.createObjectURL(resultBlob);
+        let tmpCanvas = null;
+        try {
+          const outImg = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error("Не удалось обработать результат"));
+            img.src = tempUrl;
+          });
+          if (isStale()) return null;
+
+          tmpCanvas = document.createElement("canvas");
+          tmpCanvas.width = W;
+          tmpCanvas.height = H;
+          const tctx = tmpCanvas.getContext("2d", { willReadFrequently: true });
+          tctx.imageSmoothingEnabled = true;
+          tctx.imageSmoothingQuality = "high";
+          tctx.drawImage(outImg, 0, 0, W, H);
+          const data = tctx.getImageData(0, 0, W, H).data;
+
+          const count = W * H;
+          const rawAlpha = new Uint8ClampedArray(count);
+          let maxA = 0;
+          for (let i = 0; i < count; i++) {
+            const a = data[i * 4 + 3];
+            rawAlpha[i] = a;
+            if (a > maxA) maxA = a;
+          }
+          outImg.src = "";
+          if (maxA === 0) throw new Error("Пустая маска от модели");
+          return rawAlpha;
+        } finally {
+          URL.revokeObjectURL(tempUrl);
+          releaseCanvas(tmpCanvas);
+        }
+      }
+
       function clearBgResources() {
         if (bgState.beforeUrl) URL.revokeObjectURL(bgState.beforeUrl);
         bgState.beforeUrl = null;
         bgState.hasResult = false;
         bgState.origRgba = null;
+        bgState.decontamRgba = null;
         bgState.rawAlpha = null;
         bgState.overrideAlpha = null;
         bgState.overrideWeight = null;
@@ -3249,7 +3693,7 @@
         btnResetEdits.disabled = true;
         bgBeforeImg.removeAttribute("src");
         releaseCanvas(bgResultCanvas);
-        hideBrushCursor();
+        hideBrushOverlays();
       }
 
       function stopBgTimer() {
@@ -3338,8 +3782,8 @@
           localOrigUrl = origUrl;
           if (isStale()) { URL.revokeObjectURL(localOrigUrl); return; }
 
-          // Strict mobile RAM cap: max 1280px longest side on phones, 3840px on desktop
-          const maxLimit = isMobile ? 1280 : 3840;
+          // Strict mobile cap: 1024px longest side for RMBG-1.4 q8 stability on iPhone Safari
+          const maxLimit = isMobile ? 1024 : 3840;
           const longest = Math.max(origImg.naturalWidth, origImg.naturalHeight);
           const scale = longest > maxLimit ? maxLimit / longest : 1;
           const W = Math.max(1, Math.round(origImg.naturalWidth * scale));
@@ -3354,42 +3798,75 @@
           srcCtx.drawImage(origImg, 0, 0, W, H);
           const origRgba = srcCtx.getImageData(0, 0, W, H).data;
 
-          // Release decoded original Image immediately to free RAM
+          // Release decoded Image immediately
           origImg.src = "";
 
-          let mobileInputBlob = null;
+          let fallbackBlob = null;
           if (scale < 1 || isMobile) {
             URL.revokeObjectURL(localOrigUrl);
             localOrigUrl = null;
-            mobileInputBlob = await new Promise((resolve) => srcCanvas.toBlob(resolve, "image/png"));
+            fallbackBlob = await new Promise((resolve) => srcCanvas.toBlob(resolve, "image/png"));
             if (isStale()) return;
-            bgState.beforeUrl = URL.createObjectURL(mobileInputBlob);
+            bgState.beforeUrl = URL.createObjectURL(fallbackBlob);
           } else {
             bgState.beforeUrl = localOrigUrl;
           }
           bgBeforeImg.src = bgState.beforeUrl;
 
-          let rawAlpha;
+          let rawAlpha = null;
           if (isMobile) {
-            // Immediately release srcCanvas BEFORE running inference on mobile!
+            // Primary mobile engine: modern RMBG-1.4 (q8, WASM, 1024px) with 12s idle fallback to isnet_quint8
+            const mobilePlan = [
+              {
+                key: "rmbg-14-wasm-q8",
+                id: "briaai/RMBG-1.4",
+                size: 1024,
+                opts: { device: "wasm", dtype: "q8", config: { model_type: "custom" } },
+                norm: "rmbg",
+                isLogits: false,
+                defaultInput: "input",
+              },
+            ];
+            try {
+              rawAlpha = await runTransformersPlan(mobilePlan, srcCanvas, W, H, isStale, MOBILE_RMBG_IDLE_MS);
+            } catch (mobileErr) {
+              if (isStale()) return;
+              console.warn("Mobile RMBG-1.4 fallback -> isnet_quint8:", mobileErr);
+              await disposeLoadedModel();
+              releaseCanvas(srcCanvas);
+              srcCanvas = null;
+              bgProgressText.textContent = "Подготовка Neural Engine…";
+              rawAlpha = await runImglyFallback(fallbackBlob, W, H, isStale);
+            }
             releaseCanvas(srcCanvas);
             srcCanvas = null;
-            rawAlpha = await runMobileEngine(mobileInputBlob, W, H, isStale);
-            mobileInputBlob = null;
+            fallbackBlob = null;
           } else {
-            rawAlpha = await runDesktopEngine(srcCanvas, W, H, isStale);
+            const hasWebGPU = await detectWebGPU();
+            if (isStale()) return;
+            const desktopPlan = getDesktopModelPlan(bgState.mode, hasWebGPU);
+            rawAlpha = await runTransformersPlan(desktopPlan, srcCanvas, W, H, isStale, PROCESS_TIMEOUT_MS);
             releaseCanvas(srcCanvas);
             srcCanvas = null;
           }
 
           if (!rawAlpha || isStale()) return;
 
+          setDeterminateProgress(90);
+
+          // Step 1: Connected Components / Island Removal (removes stray clouds, spots, noise)
+          const cleanedAlpha = removeSmallIslands(rawAlpha, W, H);
           setDeterminateProgress(94);
+
+          // Step 2: Color Decontamination (removes colored background halos around fur & hair)
+          const decontamRgba = decontaminateEdges(origRgba, cleanedAlpha, W, H);
+          setDeterminateProgress(97);
 
           bgState.imgW = W;
           bgState.imgH = H;
           bgState.origRgba = origRgba;
-          bgState.rawAlpha = rawAlpha;
+          bgState.decontamRgba = decontamRgba;
+          bgState.rawAlpha = cleanedAlpha;
           bgState.overrideAlpha = new Uint8Array(W * H);
           bgState.overrideWeight = new Uint8Array(W * H);
           bgState.hasEdits = false;
@@ -3403,12 +3880,11 @@
           bgState.edgeDensity = 65;
           rangeEdgeDensity.value = 65;
           valEdgeDensity.textContent = "65%";
-          edgeHelperNote.textContent = "Уплотняет полупрозрачные края рук и объектов, убирая фоновый ореол.";
+          edgeHelperNote.textContent = "Чистые края без островков и фонового ореола.";
           buildAlphaLut(65);
           const autoBypassed = renderMaskedResult({ allowAutoGuard: true });
 
           const elapsed = ((performance.now() - bgState.startTime) / 1000).toFixed(1);
-          bgState.elapsedLabel = elapsed;
           stopBgTimer();
           bgProgressTimer.textContent = `${elapsed} сек`;
           setDeterminateProgress(100);
@@ -3452,13 +3928,12 @@
         if (!bgState.hasResult) return;
         bgResultCanvas.toBlob((blob) => {
           if (!blob) return;
-          triggerDownload(blob, `${bgState.fileName}-vanta-4k.png`);
-          showToast("PNG с прозрачностью сохранён");
+          saveOrShareImageBlob(blob, `${bgState.fileName}-vanta.png`, "image/png");
         }, "image/png");
       });
 
       /* ===================================================================
-         TAB 2: APPLE MOCKUP (Exact Rounded Shadow in 2D & 3D + Memory Cleanup)
+         TAB 2: APPLE MOCKUP (Rounded 2D & 3D Shadow + iOS Share Sheet Save)
          =================================================================== */
       const mockupCanvas = $("#mockupCanvas");
       const mockupStage = $("#mockupStage");
@@ -4058,12 +4533,10 @@
 
       $("#mockupDownloadBtn").addEventListener("click", () => {
         const exp = renderExportCanvas();
-        const w = exp.width, h = exp.height;
         exp.toBlob((blob) => {
           releaseCanvas(exp);
           if (!blob) return;
-          triggerDownload(blob, `${mockupState.fileName}-vanta-mockup.png`);
-          showToast(`PNG ${w}×${h} сохранён`);
+          saveOrShareImageBlob(blob, `${mockupState.fileName}-vanta-mockup.png`, "image/png");
         }, "image/png");
       });
 
@@ -4088,7 +4561,7 @@
       scheduleMockupRender();
 
       /* ===================================================================
-         TAB 3: CONVERTER & COMPRESSOR (Strict Memory Cleanup)
+         TAB 3: CONVERTER & COMPRESSOR (iOS Share Sheet Save + RAM Cleanup)
          =================================================================== */
       const convState = {
         img: null,
@@ -4295,8 +4768,7 @@
       convDownloadBtn.addEventListener("click", () => {
         if (!convState.outBlob) return;
         const ext = convState.format === "image/webp" ? "webp" : convState.format === "image/jpeg" ? "jpg" : "png";
-        triggerDownload(convState.outBlob, `${convState.fileName}-vanta.${ext}`);
-        showToast(`Файл .${ext} сохранён`);
+        saveOrShareImageBlob(convState.outBlob, `${convState.fileName}-vanta.${ext}`, convState.format);
       });
 
       window.addEventListener("beforeunload", () => {
