@@ -1,41 +1,51 @@
+
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>VANTA Studio — Neural Engine · 4K Lossless</title>
-  <meta name="description" content="Мгновенная студийная обработка без очередей и сжатия. Удаление фона в 4K, Apple Keynote мокапы и умное сжатие изображений." />
+  <meta name="description" content="Instant studio processing with no queues or compression. 4K background removal, Apple Keynote mockups, and smart image compression." />
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='rim' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E8EBEF'/%3E%3Cstop offset='40%25' stop-color='%234A4F57'/%3E%3Cstop offset='75%25' stop-color='%231C1E22'/%3E%3Cstop offset='100%25' stop-color='%239BA1AA'/%3E%3C/linearGradient%3E%3CradialGradient id='bg' cx='32%25' cy='24%25' r='82%25'%3E%3Cstop offset='0%25' stop-color='%2332363E'/%3E%3Cstop offset='55%25' stop-color='%23101215'/%3E%3Cstop offset='100%25' stop-color='%23050607'/%3E%3C/radialGradient%3E%3ClinearGradient id='vL' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='52%25' stop-color='%239AA0A8'/%3E%3Cstop offset='100%25' stop-color='%233E4249'/%3E%3C/linearGradient%3E%3ClinearGradient id='vR' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3F5F8'/%3E%3Cstop offset='55%25' stop-color='%23727780'/%3E%3Cstop offset='100%25' stop-color='%2323262B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='120' height='120' rx='30' fill='url(%23bg)' stroke='url(%23rim)' stroke-width='4'/%3E%3Cpath d='M25 36h22l19 42-11 16L25 36Z' fill='url(%23vL)'/%3E%3Cpath d='M103 36H81L55 94l9 10 39-68Z' fill='url(%23vR)'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script defer src="/_vercel/insights/script.js"></script>
-a
+
   <script>
     if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "") || window.innerWidth <= 768) {
       document.documentElement.classList.add("is-mobile");
+    }
+    try {
+      var savedLang = localStorage.getItem("vanta-lang");
+      var browserLang = (navigator.language || navigator.userLanguage || "").toLowerCase();
+      document.documentElement.lang =
+        savedLang === "ru" || savedLang === "en"
+          ? savedLang
+          : browserLang.startsWith("ru")
+            ? "ru"
+            : "en";
+    } catch (e) {
+      var bl = (navigator.language || "").toLowerCase();
+      document.documentElement.lang = bl.startsWith("ru") ? "ru" : "en";
     }
   </script>
 
   <style>
     :root {
-      --bg: #08090B;
-      --bg-elevated: #101216;
-      --glass-tint: rgba(20, 22, 27, 0.56);
-      --border-subtle: rgba(255, 255, 255, 0.085);
-      --border-strong: rgba(255, 255, 255, 0.22);
-      --text: #F6F7F9;
-      --text-secondary: rgba(246, 247, 249, 0.64);
-      --text-tertiary: rgba(246, 247, 249, 0.42);
-      --radius-card: 26px;
+      --bg: #0B0C0E;
+      --bg-elevated: #111317;
+      --glass: rgba(255, 255, 255, 0.038);
+      --glass-hover: rgba(255, 255, 255, 0.068);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #F5F6F8;
+      --text-secondary: rgba(245, 246, 248, 0.62);
+      --text-tertiary: rgba(245, 246, 248, 0.40);
+      --radius-card: 24px;
       --radius-pill: 999px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --shadow-glass:
-        0 30px 72px rgba(0, 0, 0, 0.62),
-        0 4px 16px rgba(0, 0, 0, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+      --spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+      --shadow-glass: 0 26px 68px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       --mx: 50vw;
       --my: 24vh;
     }
@@ -44,7 +54,6 @@ a
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -59,12 +68,7 @@ a
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
       color: var(--text);
-      background:
-        radial-gradient(1200px 680px at 50% -180px, rgba(210, 220, 236, 0.14) 0%, rgba(120, 130, 148, 0.05) 45%, transparent 72%),
-        radial-gradient(900px 580px at 8% 42%, rgba(140, 152, 172, 0.075) 0%, transparent 66%),
-        radial-gradient(880px 580px at 92% 70%, rgba(130, 142, 164, 0.07) 0%, transparent 66%),
-        var(--bg);
-      background-attachment: fixed;
+      background-color: var(--bg);
       overflow-x: clip;
       position: relative;
     }
@@ -79,25 +83,25 @@ a
       .text-mobile { display: inline; }
     }
 
-    /* ==================== Atmospheric Ambient Depth ==================== */
+    /* ==================== Atmospheric Ambient Layers ==================== */
     .ambient-glow {
       position: fixed;
-      inset: -190px -12vw auto -12vw;
-      height: 780px;
+      inset: -180px -10vw auto -10vw;
+      height: 760px;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(60% 56% at 50% 26%, rgba(235, 240, 250, 0.14) 0%, rgba(146, 156, 174, 0.05) 44%, transparent 74%),
-        radial-gradient(36% 42% at 22% 40%, rgba(190, 200, 218, 0.07) 0%, transparent 70%),
-        radial-gradient(36% 42% at 78% 36%, rgba(170, 180, 200, 0.065) 0%, transparent 70%);
-      filter: blur(36px);
-      animation: ambientBreath 12s ease-in-out infinite;
+        radial-gradient(64% 58% at 50% 24%, rgba(226, 232, 242, 0.12) 0%, rgba(146, 154, 168, 0.045) 42%, transparent 74%),
+        radial-gradient(38% 42% at 24% 38%, rgba(180, 188, 204, 0.055) 0%, transparent 72%),
+        radial-gradient(38% 42% at 76% 36%, rgba(162, 170, 186, 0.05) 0%, transparent 72%);
+      filter: blur(28px);
+      animation: ambientBreath 11s ease-in-out infinite;
       will-change: transform, opacity;
     }
 
     @keyframes ambientBreath {
       0%, 100% { opacity: 0.78; transform: translateY(0) scale(1); }
-      50% { opacity: 1; transform: translateY(18px) scale(1.045); }
+      50% { opacity: 1; transform: translateY(14px) scale(1.04); }
     }
 
     .ambient-grid {
@@ -106,19 +110,20 @@ a
       pointer-events: none;
       z-index: 0;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.048) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.048) 1px, transparent 1px);
       background-size: 56px 56px;
       opacity: 0.85;
-      -webkit-mask-image: radial-gradient(380px circle at var(--mx) var(--my), rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 48%, transparent 76%);
-      mask-image: radial-gradient(380px circle at var(--mx) var(--my), rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 48%, transparent 76%);
+      -webkit-mask-image: radial-gradient(360px circle at var(--mx) var(--my), rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 48%, transparent 76%);
+      mask-image: radial-gradient(360px circle at var(--mx) var(--my), rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 48%, transparent 76%);
+      transition: opacity 0.4s ease;
     }
 
     @media (hover: none) and (pointer: coarse) {
       .ambient-grid {
-        opacity: 0.2;
-        -webkit-mask-image: radial-gradient(circle at 50% 0%, #000, transparent 62%);
-        mask-image: radial-gradient(circle at 50% 0%, #000, transparent 62%);
+        opacity: 0.22;
+        -webkit-mask-image: radial-gradient(circle at 50% 0%, #000, transparent 65%);
+        mask-image: radial-gradient(circle at 50% 0%, #000, transparent 65%);
       }
     }
 
@@ -127,15 +132,15 @@ a
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.025;
+      opacity: 0.028;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* ==================== Staggered Entrance ==================== */
+    /* ==================== Staggered Reveal ==================== */
     .reveal {
       opacity: 0;
       transform: translateY(16px);
-      animation: fadeUp 0.7s var(--ease) forwards;
+      animation: fadeUp 0.72s var(--ease) forwards;
       animation-delay: var(--d, 0ms);
     }
 
@@ -143,30 +148,29 @@ a
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==================== App Shell ==================== */
+    /* ==================== Layout Shell (iOS Safari & Telegram Safe Area) ==================== */
     .app {
       position: relative;
       z-index: 1;
       max-width: 1280px;
       width: 100%;
       margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) clamp(12px, 3vw, 28px) calc(56px + env(safe-area-inset-bottom));
+      padding: calc(16px + env(safe-area-inset-top)) clamp(12px, 3vw, 28px) calc(56px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
-    /* ==================== iOS 26 Liquid Glass Card ==================== */
+    /* ==================== Liquid Glass Spotlight Surface ==================== */
     .glass-card {
       position: relative;
       min-width: 0;
       width: 100%;
       border-radius: var(--radius-card);
-      background:
-        linear-gradient(160deg, rgba(255, 255, 255, 0.092) 0%, rgba(255, 255, 255, 0.028) 38%, rgba(16, 18, 22, 0.54) 100%),
-        var(--glass-tint);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.046) 0%, rgba(255, 255, 255, 0.024) 100%);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(28px) saturate(145%);
+      -webkit-backdrop-filter: blur(28px) saturate(145%);
       box-shadow: var(--shadow-glass);
       padding: clamp(14px, 2.5vw, 26px);
       isolation: isolate;
@@ -175,28 +179,28 @@ a
       --spot: 0;
     }
 
-    /* Permanent refractive 1px gradient glass border */
     .glass-card::before {
       content: "";
       position: absolute;
-      inset: 0;
+      inset: -1px;
       border-radius: inherit;
       padding: 1px;
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.25) 0%,
-        rgba(255, 255, 255, 0.03) 40%,
-        rgba(255, 255, 255, 0.12) 100%
+      background: radial-gradient(
+        380px circle at var(--cx) var(--cy),
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(220, 226, 236, 0.18) 34%,
+        transparent 68%
       );
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       mask-composite: exclude;
       pointer-events: none;
+      opacity: var(--spot);
+      transition: opacity 0.35s var(--ease);
       z-index: 2;
     }
 
-    /* Dynamic cursor specular reflection (desktop) */
     .glass-card::after {
       content: "";
       position: absolute;
@@ -204,8 +208,8 @@ a
       border-radius: inherit;
       background: radial-gradient(
         520px circle at var(--cx) var(--cy),
-        rgba(255, 255, 255, 0.075) 0%,
-        rgba(210, 218, 232, 0.022) 38%,
+        rgba(255, 255, 255, 0.058) 0%,
+        rgba(205, 212, 224, 0.018) 38%,
         transparent 66%
       );
       pointer-events: none;
@@ -226,8 +230,14 @@ a
       align-items: center;
       justify-content: space-between;
       gap: 10px 16px;
-      padding: 11px 16px;
-      border-radius: 22px;
+      padding: 12px 16px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .brand {
@@ -247,7 +257,7 @@ a
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.62));
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.58));
       transition: transform 0.36s var(--spring);
     }
 
@@ -285,18 +295,64 @@ a
       font-size: 14px;
     }
 
+    /* Liquid Glass RU | EN Switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.042);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-tertiary);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.045em;
+      padding: 5px 9px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.22s var(--ease), background 0.22s var(--ease), box-shadow 0.22s var(--ease), transform 0.2s var(--spring);
+    }
+
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn:active { transform: scale(0.94); }
+
+    .lang-btn.active {
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.09) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 2px 10px rgba(0, 0, 0, 0.36);
+    }
+
+    .lang-sep {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.16);
+      user-select: none;
+      line-height: 1;
+      pointer-events: none;
+    }
+
     .neural-badge {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 7px 13px;
       border-radius: var(--radius-pill);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 20px rgba(0, 0, 0, 0.34);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      color: rgba(246, 247, 249, 0.88);
+      background: rgba(255, 255, 255, 0.042);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      color: rgba(245, 246, 248, 0.84);
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.015em;
@@ -304,13 +360,15 @@ a
       flex-shrink: 0;
     }
 
+    .neural-badge-short { display: none; }
+
     .neural-dot {
       position: relative;
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: #FFFFFF;
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
       flex-shrink: 0;
     }
 
@@ -328,7 +386,7 @@ a
       100% { transform: scale(1.9); opacity: 0; }
     }
 
-    /* ==================== Floating iOS 26 Glass Pill Dock ==================== */
+    /* ==================== Segmented Tabs ==================== */
     .tabs-wrap {
       display: flex;
       justify-content: center;
@@ -341,47 +399,25 @@ a
       grid-template-columns: repeat(3, minmax(0, 1fr));
       padding: 5px;
       border-radius: var(--radius-pill);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(16, 18, 22, 0.52) 100%);
-      backdrop-filter: blur(32px) saturate(190%);
-      -webkit-backdrop-filter: blur(32px) saturate(190%);
-      box-shadow:
-        0 20px 46px rgba(0, 0, 0, 0.5),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.038);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px rgba(0, 0, 0, 0.42);
       width: min(100%, 710px);
-      isolation: isolate;
     }
 
-    .tabs::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04) 42%, rgba(255, 255, 255, 0.14));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask-composite: exclude;
-      pointer-events: none;
-    }
-
-    /* Flowing liquid glass droplet indicator */
     .tab-indicator {
       position: absolute;
       top: 5px;
       bottom: 5px;
       left: 5px;
       border-radius: var(--radius-pill);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.11) 56%, rgba(255, 255, 255, 0.16) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.48),
-        inset 0 1px 0 rgba(255, 255, 255, 0.48),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.12);
-      transition: transform 0.5s var(--spring), width 0.5s var(--spring);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.08) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      transition: transform 0.42s var(--spring), width 0.42s var(--spring);
       pointer-events: none;
-      z-index: 0;
     }
 
     .tab-btn {
@@ -401,15 +437,13 @@ a
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: color 0.24s var(--ease), transform 0.2s var(--spring);
+      transition: color 0.24s var(--ease);
       white-space: nowrap;
       min-width: 0;
     }
 
-    .tab-btn:active { transform: scale(0.95); }
-
     .tab-btn:hover,
-    .tab-btn[aria-selected="true"] { color: #FFFFFF; }
+    .tab-btn[aria-selected="true"] { color: var(--text); }
 
     .tab-btn svg {
       width: 15px;
@@ -433,8 +467,8 @@ a
       font-size: clamp(24px, 4.2vw, 42px);
       font-weight: 600;
       letter-spacing: -0.036em;
-      line-height: 1.08;
-      background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.58) 100%);
+      line-height: 1.1;
+      background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.56) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -473,7 +507,7 @@ a
       margin: 0 auto;
     }
 
-    /* ==================== Dropzone ==================== */
+    /* ==================== Dropzone + Halo Pulse ==================== */
     .dropzone {
       position: relative;
       display: flex;
@@ -482,35 +516,34 @@ a
       justify-content: center;
       text-align: center;
       gap: 14px;
-      min-height: 330px;
+      min-height: 340px;
       padding: 36px 20px;
       border-radius: 20px;
-      border: 1px dashed rgba(255, 255, 255, 0.22);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.008) 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.016);
       cursor: pointer;
       transition: border-color 0.28s var(--ease), background 0.28s var(--ease), transform 0.28s var(--ease);
     }
 
     .dropzone:hover,
     .dropzone.dragover {
-      border-color: rgba(255, 255, 255, 0.5);
-      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(255, 255, 255, 0.46);
+      background: rgba(255, 255, 255, 0.044);
     }
 
-    .dropzone.dragover { transform: scale(0.992); }
+    .dropzone.dragover { transform: scale(0.994); }
 
     .drop-icon {
       position: relative;
-      width: 62px;
-      height: 62px;
+      width: 60px;
+      height: 60px;
       border-radius: 20px;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: grid;
       place-items: center;
       color: var(--text);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 18px 38px rgba(0, 0, 0, 0.44);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 36px rgba(0, 0, 0, 0.4);
       transition: transform 0.36s var(--spring), border-color 0.28s var(--ease);
     }
 
@@ -520,7 +553,7 @@ a
       position: absolute;
       inset: -8px;
       border-radius: 26px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.38);
       opacity: 0;
       pointer-events: none;
     }
@@ -528,7 +561,7 @@ a
     .dropzone:hover .drop-icon,
     .dropzone.dragover .drop-icon {
       transform: translateY(-2px) scale(1.05);
-      border-color: rgba(255, 255, 255, 0.38);
+      border-color: rgba(255, 255, 255, 0.34);
     }
 
     .dropzone:hover .drop-icon::before,
@@ -570,7 +603,7 @@ a
 
     .file-input { display: none; }
 
-    /* ==================== Tactile Liquid Glass Buttons ==================== */
+    /* ==================== Springy Buttons ==================== */
     .btn {
       appearance: none;
       border: 1px solid transparent;
@@ -584,52 +617,43 @@ a
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.2s var(--spring), background 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), opacity 0.2s ease;
+      transition: transform 0.28s var(--spring), background 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), opacity 0.2s ease;
       text-decoration: none;
       white-space: nowrap;
       max-width: 100%;
     }
 
     .btn:hover:not(:disabled) { transform: translateY(-1px); }
-    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:active:not(:disabled) { transform: scale(0.955); }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
     .btn-primary {
-      background: linear-gradient(180deg, #FFFFFF 0%, #D7DCE4 100%);
-      color: #08090B;
-      box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.52),
-        0 0 0 1px rgba(255, 255, 255, 0.45),
-        inset 0 1px 0 #FFFFFF;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D5DAE2 100%);
+      color: #0B0C0E;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.95);
       font-weight: 600;
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: linear-gradient(180deg, #FFFFFF 0%, #E9ECF2 100%);
-      box-shadow:
-        0 16px 38px rgba(0, 0, 0, 0.6),
-        0 0 18px rgba(255, 255, 255, 0.16),
-        inset 0 1px 0 #FFFFFF;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E7EAF0 100%);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.56), inset 0 1px 0 #FFFFFF;
     }
 
     .btn-secondary {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.115) 0%, rgba(255, 255, 255, 0.045) 100%);
-      border-color: rgba(255, 255, 255, 0.2);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px rgba(0, 0, 0, 0.34);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-strong);
       color: var(--text);
     }
 
     .btn-secondary:hover:not(:disabled) {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.165) 0%, rgba(255, 255, 255, 0.075) 100%);
-      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.115);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.025);
-      border-color: rgba(255, 255, 255, 0.11);
+      background: transparent;
+      border-color: var(--border);
       color: var(--text-secondary);
       padding: 8px 13px;
       font-size: 12.5px;
@@ -637,11 +661,15 @@ a
 
     .btn-ghost:hover:not(:disabled) {
       color: var(--text);
-      border-color: rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.055);
     }
 
-    .btn-compact { padding: 6px 12px; font-size: 12px; }
+    .btn-compact {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
     .btn-full { width: 100%; }
 
     /* ==================== Controls Sidebar ==================== */
@@ -679,79 +707,66 @@ a
 
     .divider {
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    /* ==================== Luminous Glass Sliders ==================== */
+    /* Monochrome Sliders */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 26px;
+      height: 24px;
       background: transparent;
       cursor: pointer;
     }
 
     input[type="range"]::-webkit-slider-runnable-track {
-      height: 5px;
+      height: 4px;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.18));
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #DCE1EA 72%, #B5BCC7 100%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      margin-top: -7.5px;
-      box-shadow:
-        0 0 14px rgba(255, 255, 255, 0.34),
-        0 4px 12px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 #FFFFFF;
-      transition: transform 0.2s var(--spring), box-shadow 0.2s ease;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      margin-top: -7px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s var(--spring);
     }
 
-    input[type="range"]::-webkit-slider-thumb:hover,
-    input[type="range"]:active::-webkit-slider-thumb {
-      transform: scale(1.16);
-      box-shadow:
-        0 0 22px rgba(255, 255, 255, 0.55),
-        0 5px 14px rgba(0, 0, 0, 0.72),
-        inset 0 1px 0 #FFFFFF;
-    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
 
     input[type="range"]::-moz-range-track {
-      height: 5px;
+      height: 4px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     input[type="range"]::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #DCE1EA 72%, #B5BCC7 100%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 0 14px rgba(255, 255, 255, 0.34), 0 4px 12px rgba(0, 0, 0, 0.65);
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
     }
 
     input[type="range"]:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    /* ==================== Glass Segmented Controls ==================== */
+    /* Segmented Controls */
     .seg {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
       padding: 4px;
-      border-radius: 15px;
-      background: rgba(255, 255, 255, 0.042);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.38);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.036);
+      border: 1px solid var(--border);
       max-width: 100%;
     }
 
@@ -761,7 +776,7 @@ a
       appearance: none;
       background: transparent;
       border: 1px solid transparent;
-      border-radius: 11px;
+      border-radius: 10px;
       color: var(--text-secondary);
       font: inherit;
       font-size: 12px;
@@ -772,7 +787,7 @@ a
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: all 0.24s var(--spring);
+      transition: all 0.24s var(--ease);
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -780,20 +795,22 @@ a
       min-width: 0;
     }
 
-    .seg-btn:active:not(:disabled) { transform: scale(0.95); }
     .seg-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
-    .seg-btn:hover:not(:disabled) { color: var(--text); }
+    .seg-btn:hover { color: var(--text); }
 
     .seg-btn.active {
-      color: #FFFFFF;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.09) 100%);
-      border-color: rgba(255, 255, 255, 0.24);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 14px rgba(0, 0, 0, 0.38);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.125);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
-    .seg-btn:disabled { opacity: 0.36; cursor: not-allowed; }
+    .seg-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
 
-    /* ==================== Theme Swatches ==================== */
+    /* Swatches */
     .swatches {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -802,9 +819,9 @@ a
 
     .swatch {
       appearance: none;
-      background: rgba(255, 255, 255, 0.032);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 6px;
       cursor: pointer;
       display: flex;
@@ -822,25 +839,22 @@ a
     }
 
     .swatch:hover {
-      border-color: rgba(255, 255, 255, 0.24);
+      border-color: var(--border-strong);
       color: var(--text);
       transform: translateY(-1px);
     }
 
-    .swatch:active { transform: scale(0.96); }
-
     .swatch.active {
-      border-color: rgba(255, 255, 255, 0.72);
-      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.085);
       color: var(--text);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .swatch-preview {
       width: 100%;
       height: 34px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .sw-graphite { background: radial-gradient(circle at 30% 20%, #262930 0%, #101215 62%, #08090B 100%); }
@@ -852,16 +866,15 @@ a
         linear-gradient(160deg, #1E2127 0%, #0D0F12 100%);
     }
 
-    /* ==================== Progress Box ==================== */
+    /* ==================== Neural Progress Box ==================== */
     .progress-box {
       display: none;
       flex-direction: column;
       gap: 13px;
       padding: 20px;
       border-radius: 20px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.036);
+      border: 1px solid var(--border-strong);
       margin-top: 8px;
     }
 
@@ -897,7 +910,7 @@ a
       width: 15px;
       height: 15px;
       border-radius: 50%;
-      border: 1.8px solid rgba(255, 255, 255, 0.2);
+      border: 1.8px solid rgba(255, 255, 255, 0.18);
       border-top-color: #FFFFFF;
       animation: spin 0.85s linear infinite;
       flex-shrink: 0;
@@ -905,7 +918,10 @@ a
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .progress-status { color: var(--text); font-weight: 500; }
+    .progress-status {
+      color: var(--text);
+      font-weight: 500;
+    }
 
     .progress-timer {
       font-variant-numeric: tabular-nums;
@@ -921,7 +937,6 @@ a
       background: rgba(255, 255, 255, 0.1);
       overflow: hidden;
       position: relative;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
     }
 
     .progress-bar {
@@ -929,8 +944,7 @@ a
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.65) 0%, #FFFFFF 100%);
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.62) 0%, #FFFFFF 100%);
       transition: width 0.28s var(--ease);
       overflow: hidden;
     }
@@ -972,7 +986,7 @@ a
       margin-top: 12px;
       padding: 14px 16px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.055);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #FFFFFF;
       font-size: 13px;
@@ -984,7 +998,11 @@ a
     }
 
     .error-banner.visible { display: flex; }
-    .error-text { flex: 1 1 200px; min-width: 0; }
+
+    .error-text {
+      flex: 1 1 200px;
+      min-width: 0;
+    }
 
     /* ==================== Before / After + Magic Brush Stage ==================== */
     .bg-workspace {
@@ -1005,8 +1023,7 @@ a
       margin: 0 auto;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border-strong);
       background-color: #14161A;
       user-select: none;
       -webkit-user-select: none;
@@ -1029,6 +1046,7 @@ a
 
     .compare-stage.solid-white { background: #F4F5F7; }
     .compare-stage.solid-dark { background: #0B0C0E; }
+
     .compare-stage.brush-active { cursor: none; }
 
     .compare-stage.brush-active .compare-before-wrap,
@@ -1087,15 +1105,15 @@ a
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       transform: translate(-50%, -50%);
-      background: linear-gradient(180deg, #FFFFFF 0%, #D9DFE8 100%);
+      background: rgba(255, 255, 255, 0.96);
       color: #0B0C0E;
       display: grid;
       place-items: center;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), inset 0 1px 0 #FFFFFF;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 #FFFFFF;
       transition: transform 0.2s var(--spring);
     }
 
@@ -1104,12 +1122,12 @@ a
     .compare-badge {
       position: absolute;
       top: 12px;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: var(--radius-pill);
-      background: rgba(11, 12, 14, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      background: rgba(11, 12, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: #FFFFFF;
       font-size: 10.5px;
       font-weight: 600;
@@ -1123,7 +1141,6 @@ a
     .compare-badge.left { left: 12px; }
     .compare-badge.right { right: 12px; }
 
-    /* Brush cursor & Mobile Touch Magnifier Loupe */
     .brush-cursor {
       position: fixed;
       top: 0;
@@ -1132,54 +1149,29 @@ a
       height: 44px;
       border-radius: 50%;
       pointer-events: none;
-      z-index: 95;
+      z-index: 90;
       transform: translate(-50%, -50%);
       display: none;
-      border: 1.5px solid rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
       background: rgba(255, 255, 255, 0.14);
       box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 4px 16px rgba(0, 0, 0, 0.35);
     }
 
     .brush-cursor.erase {
       border-style: dashed;
-      background: rgba(0, 0, 0, 0.24);
+      background: rgba(0, 0, 0, 0.22);
     }
 
     .brush-cursor.visible { display: block; }
 
-    .brush-loupe {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 108px;
-      height: 108px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 110;
-      transform: translate(-50%, -50%);
-      display: none;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.78);
-      box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.72),
-        0 0 0 1px rgba(0, 0, 0, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      background: #14161A;
-    }
-
-    .brush-loupe.visible { display: block; }
-    .brush-loupe canvas { width: 100%; height: 100%; display: block; }
-
-    /* Studio Refine Panel */
     .refine-panel {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
       gap: 14px;
-      padding: 15px 16px;
-      border-radius: 20px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.052) 0%, rgba(255, 255, 255, 0.018) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid var(--border);
     }
 
     .refine-block {
@@ -1240,9 +1232,8 @@ a
       color: var(--text-secondary);
       padding: 6px 12px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
       font-variant-numeric: tabular-nums;
       max-width: 100%;
       overflow: hidden;
@@ -1260,7 +1251,7 @@ a
       padding: 14px;
       border-radius: 18px;
       background: rgba(0, 0, 0, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border);
       overflow: hidden;
       transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
     }
@@ -1284,11 +1275,11 @@ a
       bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
       background: rgba(11, 12, 14, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
       font-size: 11px;
       color: var(--text-secondary);
       max-width: calc(100% - 20px);
@@ -1311,7 +1302,7 @@ a
 
     .conv-preview-box {
       border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border);
       background: #0D0F12;
       min-height: 260px;
       max-height: 52vh;
@@ -1339,9 +1330,8 @@ a
     .stat {
       padding: 13px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -1349,8 +1339,8 @@ a
     }
 
     .stat.highlight {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.045) 100%);
-      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.072);
+      border-color: var(--border-strong);
     }
 
     .stat-label {
@@ -1386,8 +1376,8 @@ a
       min-width: 0;
       padding: 9px 10px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
       color: var(--text);
       font: inherit;
       font-size: 13px;
@@ -1396,7 +1386,7 @@ a
       transition: border-color 0.2s var(--ease);
     }
 
-    .num-field:focus { border-color: rgba(255, 255, 255, 0.52); }
+    .num-field:focus { border-color: rgba(255, 255, 255, 0.5); }
 
     .chip-row {
       display: flex;
@@ -1408,30 +1398,29 @@ a
       appearance: none;
       padding: 6px 11px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
       color: var(--text-secondary);
       font: inherit;
       font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
       font-variant-numeric: tabular-nums;
-      transition: all 0.22s var(--spring);
+      transition: all 0.24s var(--spring);
     }
 
     .chip:hover {
       color: var(--text);
-      border-color: rgba(255, 255, 255, 0.26);
+      border-color: var(--border-strong);
       transform: translateY(-1px);
     }
 
     .chip:active { transform: scale(0.95); }
 
     .chip.active {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.38);
-      color: #FFFFFF;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.145);
+      border-color: rgba(255, 255, 255, 0.36);
+      color: var(--text);
     }
 
     .helper-note {
@@ -1459,46 +1448,46 @@ a
       gap: 5px;
       color: var(--text-secondary);
       text-decoration: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
       padding-bottom: 1px;
       transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
     }
 
     .footer a:hover {
       color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.58);
+      border-color: rgba(255, 255, 255, 0.55);
     }
 
-    /* ==================== Top Floating Dynamic-Island Toast ==================== */
+    /* ==================== Toast (Top Floating Pill) ==================== */
     .toast {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top));
       left: 50%;
-      transform: translateX(-50%) translateY(-20px) scale(0.94);
+      transform: translateX(-50%) translateY(-18px);
       opacity: 0;
       pointer-events: none;
       padding: 10px 18px;
       border-radius: var(--radius-pill);
-      background: linear-gradient(180deg, rgba(36, 40, 48, 0.92) 0%, rgba(18, 20, 25, 0.94) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
-      color: #FFFFFF;
+      background: rgba(20, 22, 26, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      color: var(--text);
       font-size: 13px;
       font-weight: 500;
       text-align: center;
       max-width: calc(100vw - 24px);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      transition: opacity 0.24s var(--ease), transform 0.36s var(--spring);
-      z-index: 140;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.62);
+      transition: opacity 0.24s var(--ease), transform 0.34s var(--spring);
+      z-index: 120;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
+      transform: translateX(-50%) translateY(0);
     }
 
-    /* ==================== Responsive (iPhone / Android / Telegram) ==================== */
+    /* ==================== Responsive (iPhone / Android / Telegram WebView) ==================== */
     @media (max-width: 960px) {
       .workspace { grid-template-columns: 1fr; }
       .canvas-stage { min-height: 300px; }
@@ -1506,38 +1495,50 @@ a
     }
 
     @media (max-width: 680px) {
-      .app { gap: 15px; }
+      .app { gap: 16px; }
       .topbar { padding: 10px 12px; gap: 8px; flex-wrap: nowrap; }
+      .topbar-right { gap: 6px; }
       .brand { gap: 8px; }
       .brand-logo-wrap { width: 32px; height: 32px; }
       .brand-title { font-size: 15px; gap: 4px; }
       .brand-title span { font-size: 12.5px; }
-      .neural-badge { font-size: 10px; padding: 5px 10px; gap: 6px; }
+      .lang-switch { padding: 2px; gap: 1px; }
+      .lang-btn { font-size: 10px; padding: 4px 7px; }
+      .neural-badge { font-size: 10px; padding: 5px 9px; gap: 6px; letter-spacing: 0.01em; }
+      .neural-badge-full { display: none; }
+      .neural-badge-short { display: inline; }
       .neural-dot { width: 5px; height: 5px; }
       .tab-btn { font-size: 11.5px; padding: 9px 6px; gap: 5px; }
       .tab-btn .label-long { display: none; }
       .stats-grid { grid-template-columns: 1fr; }
-      .dropzone { min-height: 245px; padding: 26px 14px; }
+      .dropzone { min-height: 250px; padding: 26px 14px; }
       .action-row { grid-template-columns: minmax(0, 1fr) auto; }
       .seg-preview-bg { width: 100% !important; max-width: 100%; }
       .seg-ai-mode { width: 100% !important; max-width: 220px; }
       .swatch { font-size: 10px; padding: 5px; }
       .swatch-preview { height: 28px; }
       .refine-panel { padding: 12px; }
-      .panel-head { margin-bottom: 14px; }
+      .panel-head { margin-bottom: 16px; }
     }
 
+    /* Compact single-row native iOS header on <= 480px */
     @media (max-width: 480px) {
       .topbar {
         flex-wrap: nowrap;
-        padding: 9px 12px;
+        padding: 9px 10px;
         gap: 6px;
         border-radius: 20px;
       }
-      .brand-logo-wrap { width: 30px; height: 30px; }
+      .brand-logo-wrap { width: 29px; height: 29px; }
       .brand-title { font-size: 14px; }
-      .brand-title span { font-size: 12px; }
-      .neural-badge { font-size: 10.5px; padding: 5px 9px; gap: 5px; }
+      .brand-title span { font-size: 11.5px; }
+      .lang-btn { font-size: 9.5px; padding: 4px 6px; }
+      .neural-badge {
+        font-size: 9.5px;
+        padding: 5px 8px;
+        gap: 5px;
+        letter-spacing: 0;
+      }
       .tab-btn svg { width: 13px; height: 13px; }
       .tab-btn { font-size: 11px; padding: 9px 4px; gap: 4px; }
       .canvas-stage { min-height: 240px; padding: 10px; }
@@ -1548,8 +1549,9 @@ a
       .seg-brush .seg-btn { font-size: 11px; padding: 8px 4px; }
     }
 
-    @media (max-width: 360px) {
+    @media (max-width: 390px) {
       .brand-title span { display: none; }
+      .neural-badge { font-size: 9.5px; padding: 4px 7px; }
     }
 
     @media (min-width: 681px) {
@@ -1579,39 +1581,47 @@ a
         </div>
       </a>
 
-      <div class="neural-badge">
-        <span class="neural-dot" aria-hidden="true"></span>
-        <span class="text-desktop">Neural Engine · 4K Lossless</span>
-        <span class="text-mobile">Neural Engine</span>
+      <div class="topbar-right">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <div class="neural-badge">
+          <span class="neural-dot" aria-hidden="true"></span>
+          <span class="neural-badge-full">Neural Engine · 4K Lossless</span>
+          <span class="neural-badge-short">4K Neural</span>
+        </div>
       </div>
     </header>
 
     <div class="tabs-wrap reveal" style="--d: 90ms;">
-      <nav class="tabs" role="tablist" aria-label="Инструменты VANTA Studio">
+      <nav class="tabs" role="tablist" data-i18n-aria="tabsAria" aria-label="VANTA Studio tools">
         <div class="tab-indicator" id="tabIndicator" aria-hidden="true"></div>
         <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-bg" id="tab-bg" data-tab="bg">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
             <path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16z"/>
           </svg>
-          <span class="label-long">AI Удаление фона</span>
-          <span class="label-short">AI Фон</span>
+          <span class="label-long" data-i18n="tabBgLong">AI Cutout</span>
+          <span class="label-short" data-i18n="tabBgShort">Cutout</span>
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-mockup" id="tab-mockup" data-tab="mockup">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="16" rx="3.5"/>
             <path d="M3 9h18"/>
           </svg>
-          <span class="label-long">Apple Mockup</span>
-          <span class="label-short">Mockup</span>
+          <span class="label-long" data-i18n="tabMockupLong">Apple Mockup</span>
+          <span class="label-short" data-i18n="tabMockupShort">Mockup</span>
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-convert" id="tab-convert" data-tab="convert">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 14l4-4 4 4 4-6 4 6"/>
             <rect x="3" y="4" width="18" height="16" rx="3"/>
           </svg>
-          <span class="label-long">Конвертер и сжатие</span>
-          <span class="label-short">Сжатие</span>
+          <span class="label-long" data-i18n="tabConvLong">Compressor</span>
+          <span class="label-short" data-i18n="tabConvShort">Compress</span>
         </button>
       </nav>
     </div>
@@ -1620,25 +1630,25 @@ a
       <!-- ============================ TAB 1: AI BACKGROUND REMOVAL ============================ -->
       <section class="tab-panel active" id="panel-bg" role="tabpanel" aria-labelledby="tab-bg">
         <div class="panel-head">
-          <h1>AI Удаление фона в 4K</h1>
-          <p>Мгновенная студийная обработка без очередей и сжатия. Ваши файлы не сохраняются и не передаются третьим лицам.</p>
+          <h1 data-i18n="bgTitle">AI Cutout in 4K</h1>
+          <p data-i18n="privacySubtitle">Instant studio processing with no queues or compression. Your files stay on your device and are never stored or shared.</p>
         </div>
 
         <div class="glass-card workspace-single">
           <div class="toolbar" style="margin-bottom: 16px;">
             <div class="toolbar-group">
-              <span style="font-size:12.5px; color:var(--text-secondary);">Режим:</span>
+              <span style="font-size:12.5px; color:var(--text-secondary);" data-i18n="bgModeLabel">Mode:</span>
               <div class="seg seg-2 seg-ai-mode" style="width: 210px;">
                 <button class="seg-btn active" type="button" data-ai-mode="ultra" id="btnModeUltra">Ultra 4K</button>
                 <button class="seg-btn" type="button" data-ai-mode="express" id="btnModeExpress">Express</button>
               </div>
             </div>
-            <span class="helper-note" id="bgModeHint">Максимальная точность для шерсти, рук, волос и сложных текстур</span>
+            <span class="helper-note" id="bgModeHint"></span>
           </div>
 
           <input type="file" id="bgFileInput" class="file-input" accept="image/*" />
 
-          <div class="dropzone" id="bgDropzone" tabindex="0" role="button" aria-label="Загрузите фото для удаления фона">
+          <div class="dropzone" id="bgDropzone" tabindex="0" role="button" data-i18n-aria="bgDropAria" aria-label="Upload a photo to remove its background">
             <div class="drop-icon">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 16V4"/>
@@ -1647,49 +1657,49 @@ a
               </svg>
             </div>
             <h2>
-              <span class="text-desktop">Перетащите фото сюда</span>
-              <span class="text-mobile">Загрузите фото из галереи</span>
+              <span class="text-desktop" data-i18n="bgDropTitleDesktop">Drop your photo here</span>
+              <span class="text-mobile" data-i18n="dropTitleMobile">Upload a photo from your library</span>
             </h2>
             <p>
-              <span class="text-desktop">Поддерживаются PNG, JPEG и WebP. Можно выбрать файл нажатием или вставить через <span class="kbd">Ctrl+V</span>.</span>
-              <span class="text-mobile">Поддерживаются PNG, JPEG и WebP в исходном качестве</span>
+              <span class="text-desktop" data-i18n-html="bgDropDescDesktop">Supports PNG, JPEG, and WebP. Click to browse or paste with <span class="kbd">Ctrl+V</span>.</span>
+              <span class="text-mobile" data-i18n="dropDescMobile">Supports PNG, JPEG, and WebP in original quality</span>
             </p>
-            <button type="button" class="btn btn-primary" id="bgBrowseBtn">Выбрать фото</button>
+            <button type="button" class="btn btn-primary" id="bgBrowseBtn" data-i18n="btnUploadPhoto">Upload Photo</button>
           </div>
 
           <div class="progress-box" id="bgProgressBox" aria-live="polite">
             <div class="progress-top">
               <div class="progress-status-wrap">
                 <span class="spinner" aria-hidden="true"></span>
-                <span class="progress-status" id="bgProgressText">Подготовка Neural Engine…</span>
+                <span class="progress-status" id="bgProgressText">Preparing Neural Engine…</span>
               </div>
               <div class="progress-actions">
-                <span class="progress-timer" id="bgProgressTimer">0.0 сек</span>
-                <button type="button" class="btn btn-ghost btn-compact" id="bgCancelBtn">Отмена</button>
+                <span class="progress-timer" id="bgProgressTimer">0.0 sec</span>
+                <button type="button" class="btn btn-ghost btn-compact" id="bgCancelBtn" data-i18n="btnCancel">Cancel</button>
               </div>
             </div>
             <div class="progress-track">
               <div class="progress-bar indeterminate" id="bgProgressBar"></div>
             </div>
-            <span class="progress-hint">Мгновенная студийная обработка без очередей и сжатия. Ваши файлы не сохраняются и не передаются третьим лицам.</span>
+            <span class="progress-hint" data-i18n="privacySubtitle">Instant studio processing with no queues or compression. Your files stay on your device and are never stored or shared.</span>
           </div>
 
           <div class="error-banner" id="bgError" role="alert">
             <span class="error-text" id="bgErrorText"></span>
-            <button type="button" class="btn btn-secondary btn-compact" id="bgRetryBtn">Повторить</button>
+            <button type="button" class="btn btn-secondary btn-compact" id="bgRetryBtn" data-i18n="btnRetry">Retry</button>
           </div>
 
           <div class="bg-workspace" id="bgWorkspace">
             <div class="compare-stage checker" id="compareStage">
-              <span class="compare-badge left">До</span>
-              <span class="compare-badge right">После</span>
+              <span class="compare-badge left" data-i18n="badgeBefore">Before</span>
+              <span class="compare-badge right" data-i18n="badgeAfter">After</span>
               <div class="compare-inner">
-                <canvas id="bgResultCanvas" class="compare-img" aria-label="Результат без фона"></canvas>
+                <canvas id="bgResultCanvas" class="compare-img" data-i18n-aria="bgResultAria" aria-label="Cutout result"></canvas>
                 <div class="compare-before-wrap" id="bgBeforeWrap">
-                  <img id="bgBeforeImg" class="compare-img" alt="Исходное изображение" draggable="false" />
+                  <img id="bgBeforeImg" class="compare-img" data-i18n-alt="bgBeforeAlt" alt="Original image" draggable="false" />
                 </div>
               </div>
-              <div class="compare-handle" id="compareHandle" role="slider" tabindex="0" aria-label="Сравнение до и после" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <div class="compare-handle" id="compareHandle" role="slider" tabindex="0" data-i18n-aria="compareHandleAria" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
                 <div class="compare-knob" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 18l-6-6 6-6"/>
@@ -1699,44 +1709,44 @@ a
               </div>
             </div>
 
-            <!-- Contour Density + Magic Brush Panel -->
+            <!-- Contour Density + Magic Brush Studio Panel -->
             <div class="refine-panel">
               <div class="refine-block">
                 <div class="control-label">
-                  <span>Плотность контура</span>
+                  <span data-i18n="edgeDensityLabel">Edge Density</span>
                   <span class="control-value" id="valEdgeDensity">65%</span>
                 </div>
-                <input type="range" id="rangeEdgeDensity" min="0" max="100" value="65" aria-label="Плотность контура" />
-                <span class="helper-note" id="edgeHelperNote">Чистые края без островков и фонового ореола.</span>
+                <input type="range" id="rangeEdgeDensity" min="0" max="100" value="65" data-i18n-aria="edgeDensityLabel" aria-label="Edge Density" />
+                <span class="helper-note" id="edgeHelperNote"></span>
               </div>
 
               <div class="refine-block">
                 <div class="control-label">
-                  <span>Волшебная кисть</span>
-                  <span class="control-value" id="valBrushMode">Сравнение</span>
+                  <span data-i18n="magicBrushLabel">Magic Brush</span>
+                  <span class="control-value" id="valBrushMode">Compare</span>
                 </div>
                 <div class="seg seg-brush" id="brushModeSeg">
-                  <button type="button" class="seg-btn active" data-brush-mode="compare">Сравнить</button>
+                  <button type="button" class="seg-btn active" data-brush-mode="compare" data-i18n="brushCompare">Compare</button>
                   <button type="button" class="seg-btn" data-brush-mode="restore">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M12 5v14M5 12h14"/>
                     </svg>
-                    Восстановить
+                    <span data-i18n="btnRestore">Restore</span>
                   </button>
                   <button type="button" class="seg-btn" data-brush-mode="erase">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M5 12h14"/>
                     </svg>
-                    Стереть
+                    <span data-i18n="btnErase">Erase</span>
                   </button>
                 </div>
                 <div class="brush-row" id="brushControlsRow" style="display:none;">
                   <div class="brush-size-wrap">
-                    <span>Размер кисти</span>
-                    <input type="range" id="rangeBrushSize" min="10" max="140" value="44" aria-label="Размер кисти" />
+                    <span data-i18n="brushSizeLabel">Brush Size</span>
+                    <input type="range" id="rangeBrushSize" min="10" max="140" value="44" data-i18n-aria="brushSizeLabel" aria-label="Brush Size" />
                     <span id="valBrushSize" style="color:var(--text); font-weight:600;">44 px</span>
                   </div>
-                  <button type="button" class="btn btn-ghost btn-compact" id="btnResetEdits" disabled>Сбросить правки</button>
+                  <button type="button" class="btn btn-ghost btn-compact" id="btnResetEdits" disabled data-i18n="btnReset">Reset</button>
                 </div>
               </div>
             </div>
@@ -1745,13 +1755,13 @@ a
               <div class="toolbar-group">
                 <span class="meta-pill" id="bgMeta">—</span>
                 <div class="seg seg-preview-bg" style="width: 245px;">
-                  <button class="seg-btn active" type="button" data-preview-bg="checker">Сетка</button>
-                  <button class="seg-btn" type="button" data-preview-bg="solid-dark">Тёмный</button>
-                  <button class="seg-btn" type="button" data-preview-bg="solid-white">Светлый</button>
+                  <button class="seg-btn active" type="button" data-preview-bg="checker" data-i18n="previewGrid">Grid</button>
+                  <button class="seg-btn" type="button" data-preview-bg="solid-dark" data-i18n="previewDark">Dark</button>
+                  <button class="seg-btn" type="button" data-preview-bg="solid-white" data-i18n="previewLight">Light</button>
                 </div>
               </div>
               <div class="toolbar-group">
-                <button type="button" class="btn btn-ghost" id="bgResetBtn">Новое фото</button>
+                <button type="button" class="btn btn-ghost" id="bgResetBtn" data-i18n="btnNewPhoto">New Photo</button>
                 <button type="button" class="btn btn-secondary js-share-btn">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="18" cy="5" r="3"/>
@@ -1759,7 +1769,7 @@ a
                     <circle cx="18" cy="19" r="3"/>
                     <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>
                   </svg>
-                  Поделиться
+                  <span data-i18n="btnShare">Share</span>
                 </button>
                 <button type="button" class="btn btn-primary" id="bgDownloadBtn">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1767,8 +1777,7 @@ a
                     <path d="M7 10l5 5 5-5"/>
                     <path d="M5 21h14"/>
                   </svg>
-                  <span class="text-desktop">Скачать PNG</span>
-                  <span class="text-mobile">Сохранить</span>
+                  <span data-i18n="btnSavePng">Save PNG</span>
                 </button>
               </div>
             </div>
@@ -1780,7 +1789,7 @@ a
       <section class="tab-panel" id="panel-mockup" role="tabpanel" aria-labelledby="tab-mockup">
         <div class="panel-head">
           <h1>Apple Keynote Mockup</h1>
-          <p>Мгновенная студийная обработка без очередей и сжатия. Ваши файлы не сохраняются и не передаются третьим лицам.</p>
+          <p data-i18n="privacySubtitle">Instant studio processing with no queues or compression. Your files stay on your device and are never stored or shared.</p>
         </div>
 
         <div class="workspace">
@@ -1789,17 +1798,17 @@ a
             <div class="canvas-stage" id="mockupStage">
               <canvas id="mockupCanvas" width="1600" height="1060"></canvas>
               <div class="canvas-hint" id="mockupHint">
-                <span class="text-desktop">Демо-превью · перетащите скриншот или нажмите Ctrl+V</span>
-                <span class="text-mobile">Выберите скриншот · PNG, JPEG и WebP</span>
+                <span class="text-desktop" data-i18n="mockupHintDesktop">Demo preview · drop a screenshot or press Ctrl+V</span>
+                <span class="text-mobile" data-i18n="mockupHintMobile">Select a screenshot · PNG, JPEG, and WebP</span>
               </div>
             </div>
             <div class="toolbar" style="margin-top: 14px;">
               <div class="toolbar-group">
                 <button type="button" class="btn btn-secondary" id="mockupUploadBtn">
-                  <span class="text-desktop">Загрузить скриншот</span>
-                  <span class="text-mobile">Выберите скриншот</span>
+                  <span class="text-desktop" data-i18n="mockupUploadDesktop">Upload Screenshot</span>
+                  <span class="text-mobile" data-i18n="mockupUploadMobile">Upload Photo</span>
                 </button>
-                <button type="button" class="btn btn-ghost" id="mockupSampleBtn">Демо</button>
+                <button type="button" class="btn btn-ghost" id="mockupSampleBtn" data-i18n="btnDemo">Demo</button>
               </div>
               <span class="meta-pill" id="mockupSizeMeta">1600 × 1060 px</span>
             </div>
@@ -1807,19 +1816,19 @@ a
 
           <aside class="glass-card controls">
             <div class="control-group">
-              <div class="control-label"><span>Фон</span></div>
+              <div class="control-label"><span data-i18n="backdropLabel">Backdrop</span></div>
               <div class="swatches">
                 <button type="button" class="swatch active" data-theme="graphite">
                   <div class="swatch-preview sw-graphite"></div>
-                  <span>Матовый графит</span>
+                  <span data-i18n="themeGraphite">Matte Graphite</span>
                 </button>
                 <button type="button" class="swatch" data-theme="titanium">
                   <div class="swatch-preview sw-titanium"></div>
-                  <span>Шлиф. титан</span>
+                  <span data-i18n="themeTitanium">Brushed Titanium</span>
                 </button>
                 <button type="button" class="swatch" data-theme="mist">
                   <div class="swatch-preview sw-mist"></div>
-                  <span>Атм. дымка</span>
+                  <span data-i18n="themeMist">Studio Mist</span>
                 </button>
               </div>
             </div>
@@ -1828,7 +1837,7 @@ a
 
             <div class="control-group">
               <div class="control-label">
-                <span>Отступы</span>
+                <span data-i18n="paddingLabel">Padding</span>
                 <span class="control-value" id="valPadding">104 px</span>
               </div>
               <input type="range" id="rangePadding" min="0" max="240" value="104" />
@@ -1836,7 +1845,7 @@ a
 
             <div class="control-group">
               <div class="control-label">
-                <span>Скругление углов</span>
+                <span data-i18n="radiusLabel">Corner Radius</span>
                 <span class="control-value" id="valRadius">24 px</span>
               </div>
               <input type="range" id="rangeRadius" min="0" max="64" value="24" />
@@ -1844,7 +1853,7 @@ a
 
             <div class="control-group">
               <div class="control-label">
-                <span>Тень</span>
+                <span data-i18n="shadowLabel">Shadow</span>
                 <span class="control-value" id="valShadow">65%</span>
               </div>
               <input type="range" id="rangeShadow" min="0" max="100" value="65" />
@@ -1854,7 +1863,7 @@ a
 
             <div class="control-group">
               <div class="control-label">
-                <span>3D-наклон Pitch (X)</span>
+                <span data-i18n="tiltXLabel">3D Tilt Pitch (X)</span>
                 <span class="control-value" id="valTiltX">0°</span>
               </div>
               <input type="range" id="rangeTiltX" min="-24" max="24" value="0" />
@@ -1862,14 +1871,14 @@ a
 
             <div class="control-group">
               <div class="control-label">
-                <span>3D-наклон Yaw (Y)</span>
+                <span data-i18n="tiltYLabel">3D Tilt Yaw (Y)</span>
                 <span class="control-value" id="valTiltY">0°</span>
               </div>
               <input type="range" id="rangeTiltY" min="-24" max="24" value="0" />
             </div>
 
             <div class="chip-row">
-              <button type="button" class="chip" id="tiltPresetReset">Плоско</button>
+              <button type="button" class="chip" id="tiltPresetReset" data-i18n="tiltFlat">Flat</button>
               <button type="button" class="chip" id="tiltPresetHero">Hero Left</button>
               <button type="button" class="chip" id="tiltPresetIso">Keynote Tilt</button>
             </div>
@@ -1878,7 +1887,7 @@ a
 
             <div class="control-group">
               <div class="control-label">
-                <span>Масштаб экспорта</span>
+                <span data-i18n="exportScaleLabel">Export Scale</span>
                 <span class="control-value" id="valScale">2× HD</span>
               </div>
               <div class="seg">
@@ -1896,10 +1905,9 @@ a
                     <path d="M7 10l5 5 5-5"/>
                     <path d="M5 21h14"/>
                   </svg>
-                  <span class="text-desktop">Скачать PNG</span>
-                  <span class="text-mobile">Сохранить</span>
+                  <span data-i18n="btnSavePng">Save PNG</span>
                 </button>
-                <button type="button" class="btn btn-secondary js-share-btn" title="Поделиться ссылкой" aria-label="Поделиться ссылкой">
+                <button type="button" class="btn btn-secondary js-share-btn" data-i18n-title="shareTitle" data-i18n-aria="shareTitle" title="Share link" aria-label="Share link">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="18" cy="5" r="3"/>
                     <circle cx="6" cy="12" r="3"/>
@@ -1908,7 +1916,7 @@ a
                   </svg>
                 </button>
               </div>
-              <button type="button" class="btn btn-secondary btn-full" id="mockupCopyBtn">Копировать в буфер</button>
+              <button type="button" class="btn btn-secondary btn-full" id="mockupCopyBtn" data-i18n="btnCopyClipboard">Copy to Clipboard</button>
             </div>
           </aside>
         </div>
@@ -1917,15 +1925,15 @@ a
       <!-- ============================ TAB 3: CONVERTER & COMPRESSOR ============================ -->
       <section class="tab-panel" id="panel-convert" role="tabpanel" aria-labelledby="tab-convert">
         <div class="panel-head">
-          <h1>Конвертер и сжатие фото</h1>
-          <p>Мгновенная студийная обработка без очередей и сжатия. Ваши файлы не сохраняются и не передаются третьим лицам.</p>
+          <h1 data-i18n="convTitle">Image Compressor</h1>
+          <p data-i18n="privacySubtitle">Instant studio processing with no queues or compression. Your files stay on your device and are never stored or shared.</p>
         </div>
 
         <div class="workspace">
           <div class="glass-card">
             <input type="file" id="convFileInput" class="file-input" accept="image/*" />
 
-            <div class="dropzone" id="convDropzone" tabindex="0" role="button" aria-label="Загрузите фото для сжатия">
+            <div class="dropzone" id="convDropzone" tabindex="0" role="button" data-i18n-aria="convDropAria" aria-label="Upload a photo to compress">
               <div class="drop-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="4" width="18" height="16" rx="3"/>
@@ -1934,34 +1942,34 @@ a
                 </svg>
               </div>
               <h2>
-                <span class="text-desktop">Добавьте изображение</span>
-                <span class="text-mobile">Загрузите фото из галереи</span>
+                <span class="text-desktop" data-i18n="convDropTitleDesktop">Add an image</span>
+                <span class="text-mobile" data-i18n="dropTitleMobile">Upload a photo from your library</span>
               </h2>
               <p>
-                <span class="text-desktop">Выберите файл, перетащите его сюда или вставьте через <span class="kbd">Ctrl+V</span>.</span>
-                <span class="text-mobile">Поддерживаются PNG, JPEG и WebP в исходном качестве</span>
+                <span class="text-desktop" data-i18n-html="convDropDescDesktop">Browse for a file, drag it here, or paste with <span class="kbd">Ctrl+V</span>.</span>
+                <span class="text-mobile" data-i18n="dropDescMobile">Supports PNG, JPEG, and WebP in original quality</span>
               </p>
-              <button type="button" class="btn btn-primary" id="convBrowseBtn">Выбрать фото</button>
+              <button type="button" class="btn btn-primary" id="convBrowseBtn" data-i18n="btnUploadPhoto">Upload Photo</button>
             </div>
 
             <div class="conv-workspace" id="convWorkspace">
               <div class="conv-preview-box">
-                <img id="convPreviewImg" alt="Предпросмотр результата" />
+                <img id="convPreviewImg" data-i18n-alt="convPreviewAlt" alt="Output preview" />
               </div>
 
               <div class="stats-grid">
                 <div class="stat">
-                  <span class="stat-label">Исходник</span>
+                  <span class="stat-label" data-i18n="statOrig">Original</span>
                   <span class="stat-value" id="statOrigSize">—</span>
                   <span class="stat-sub" id="statOrigDim">—</span>
                 </div>
                 <div class="stat">
-                  <span class="stat-label">Результат</span>
+                  <span class="stat-label" data-i18n="statOutput">Output</span>
                   <span class="stat-value" id="statNewSize">—</span>
                   <span class="stat-sub" id="statNewDim">—</span>
                 </div>
                 <div class="stat highlight">
-                  <span class="stat-label">Экономия</span>
+                  <span class="stat-label" data-i18n="statSaved">Saved</span>
                   <span class="stat-value" id="statSavings">—</span>
                   <span class="stat-sub" id="statFormatLabel">WebP</span>
                 </div>
@@ -1969,14 +1977,14 @@ a
 
               <div class="toolbar">
                 <span class="meta-pill" id="convFileName">—</span>
-                <button type="button" class="btn btn-ghost" id="convResetBtn">Другой файл</button>
+                <button type="button" class="btn btn-ghost" id="convResetBtn" data-i18n="btnNewPhoto">New Photo</button>
               </div>
             </div>
           </div>
 
           <aside class="glass-card controls">
             <div class="control-group">
-              <div class="control-label"><span>Формат вывода</span></div>
+              <div class="control-label"><span data-i18n="formatLabel">Output Format</span></div>
               <div class="seg" id="convFormatSeg">
                 <button type="button" class="seg-btn active" data-format="image/webp">WebP</button>
                 <button type="button" class="seg-btn" data-format="image/jpeg">JPEG</button>
@@ -1986,27 +1994,27 @@ a
 
             <div class="control-group">
               <div class="control-label">
-                <span>Качество</span>
+                <span data-i18n="qualityLabel">Quality</span>
                 <span class="control-value" id="valConvQuality">82%</span>
               </div>
               <input type="range" id="rangeConvQuality" min="10" max="100" value="82" />
-              <span class="helper-note" id="qualityNote">Идеальный баланс резкости и компактности.</span>
+              <span class="helper-note" id="qualityNote"></span>
             </div>
 
             <div class="divider"></div>
 
             <div class="control-group">
               <div class="control-label">
-                <span>Размер (пиксели)</span>
-                <span class="control-value">Пропорции 1:1</span>
+                <span data-i18n="sizeLabel">Dimensions (px)</span>
+                <span class="control-value" data-i18n="aspectLocked">Aspect Locked</span>
               </div>
               <div class="num-input-row">
-                <input type="number" class="num-field" id="convWidth" min="1" max="12000" placeholder="Ширина" aria-label="Ширина" />
+                <input type="number" class="num-field" id="convWidth" min="1" max="12000" data-i18n-placeholder="widthLabel" data-i18n-aria="widthLabel" placeholder="Width" aria-label="Width" />
                 <span style="color:var(--text-tertiary); font-size:13px;">×</span>
-                <input type="number" class="num-field" id="convHeight" min="1" max="12000" placeholder="Высота" aria-label="Высота" />
+                <input type="number" class="num-field" id="convHeight" min="1" max="12000" data-i18n-placeholder="heightLabel" data-i18n-aria="heightLabel" placeholder="Height" aria-label="Height" />
               </div>
               <div class="chip-row" id="convPresets">
-                <button type="button" class="chip active" data-maxw="0">Оригинал</button>
+                <button type="button" class="chip active" data-maxw="0" data-i18n="presetOriginal">Original</button>
                 <button type="button" class="chip" data-maxw="3840">4K</button>
                 <button type="button" class="chip" data-maxw="1920">1920</button>
                 <button type="button" class="chip" data-maxw="1280">1280</button>
@@ -2015,10 +2023,10 @@ a
             </div>
 
             <div class="control-group" id="jpegBgGroup" style="display:none;">
-              <div class="control-label"><span>Подложка для JPEG</span></div>
+              <div class="control-label"><span data-i18n="jpegBgLabel">JPEG Backdrop</span></div>
               <div class="seg seg-2">
-                <button type="button" class="seg-btn active" data-jbg="#0B0C0E">Титан (#0B0C0E)</button>
-                <button type="button" class="seg-btn" data-jbg="#FFFFFF">Белый (#FFFFFF)</button>
+                <button type="button" class="seg-btn active" data-jbg="#0B0C0E" data-i18n="jpegBgDark">Titanium (#0B0C0E)</button>
+                <button type="button" class="seg-btn" data-jbg="#FFFFFF" data-i18n="jpegBgWhite">White (#FFFFFF)</button>
               </div>
             </div>
 
@@ -2031,10 +2039,9 @@ a
                   <path d="M7 10l5 5 5-5"/>
                   <path d="M5 21h14"/>
                 </svg>
-                <span class="text-desktop">Скачать</span>
-                <span class="text-mobile">Сохранить</span>
+                <span data-i18n="btnSave">Save</span>
               </button>
-              <button type="button" class="btn btn-secondary js-share-btn" title="Поделиться ссылкой" aria-label="Поделиться ссылкой">
+              <button type="button" class="btn btn-secondary js-share-btn" data-i18n-title="shareTitle" data-i18n-aria="shareTitle" title="Share link" aria-label="Share link">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="18" cy="5" r="3"/>
                   <circle cx="6" cy="12" r="3"/>
@@ -2049,7 +2056,7 @@ a
     </main>
 
     <footer class="footer reveal" style="--d: 260ms;">
-      <span>VANTA Studio · Часть экосистемы VANTA</span>
+      <span data-i18n="footerTag">VANTA Studio · Part of the VANTA ecosystem</span>
       <span aria-hidden="true">·</span>
       <a href="https://t.me/VANTA_TUNNEL" target="_blank" rel="noopener noreferrer">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -2060,12 +2067,7 @@ a
     </footer>
   </div>
 
-  <!-- Brush Cursor + Touch Magnifier Loupe -->
   <div class="brush-cursor" id="brushCursor" aria-hidden="true"></div>
-  <div class="brush-loupe" id="brushLoupe" aria-hidden="true">
-    <canvas id="brushLoupeCanvas" width="108" height="108"></canvas>
-  </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -2080,6 +2082,280 @@ a
       const $ = (sel) => document.querySelector(sel);
       const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
+      /* ----------------------------- Bilingual I18N (RU / EN) ----------------------------- */
+      const I18N = {
+        ru: {
+          metaDesc: "Мгновенная студийная обработка без очередей и сжатия. Удаление фона в 4K, Apple Keynote мокапы и умное сжатие изображений.",
+          tabsAria: "Инструменты VANTA Studio",
+          tabBgLong: "AI Удаление фона",
+          tabBgShort: "AI Фон",
+          tabMockupLong: "Apple Mockup",
+          tabMockupShort: "Mockup",
+          tabConvLong: "Конвертер и сжатие",
+          tabConvShort: "Сжатие",
+
+          bgTitle: "AI Удаление фона в 4K",
+          privacySubtitle: "Мгновенная студийная обработка без очередей и сжатия. Ваши файлы не сохраняются и не передаются третьим лицам.",
+          bgModeLabel: "Режим:",
+          ultraDesktopOnly: "Доступно на компьютере",
+          bgModeHintMobile: "Быстрый мобильный режим без потери качества контура",
+          bgModeHintUltra: "Максимальная точность для кожи, рук, волос и сложных предметов",
+          bgModeHintExpress: "Ускоренная обработка с сохранением чёткого контура",
+
+          bgDropAria: "Загрузите фото для удаления фона",
+          bgDropTitleDesktop: "Перетащите фото сюда",
+          bgDropDescDesktop: "Поддерживаются PNG, JPEG и WebP. Можно выбрать файл нажатием или вставить через <span class=\"kbd\">Ctrl+V</span>.",
+          dropTitleMobile: "Загрузите фото из галереи",
+          dropDescMobile: "Поддерживаются PNG, JPEG и WebP в исходном качестве",
+
+          btnUploadPhoto: "Выбрать фото",
+          btnCancel: "Отмена",
+          btnRetry: "Повторить",
+          btnRestore: "Восстановить",
+          btnErase: "Стереть",
+          btnReset: "Сбросить правки",
+          btnNewPhoto: "Новое фото",
+          btnShare: "Поделиться",
+          btnSavePng: "Скачать PNG",
+          btnSave: "Скачать",
+          btnDemo: "Демо",
+          btnCopyClipboard: "Копировать в буфер",
+          shareTitle: "Поделиться ссылкой",
+
+          progressPrep: "Подготовка Neural Engine…",
+          progressProc: "Обработка в высоком качестве…",
+          secUnit: "сек",
+
+          badgeBefore: "До",
+          badgeAfter: "После",
+          bgResultAria: "Результат без фона",
+          bgBeforeAlt: "Исходное изображение",
+          compareHandleAria: "Сравнение до и после",
+
+          edgeDensityLabel: "Плотность контура",
+          edgeAutoLabel: "0% (Авто)",
+          edgeHelperDefault: "Уплотняет полупрозрачные края рук и объектов, убирая фоновый ореол.",
+          edgeHelperAuto: "Порог автоматически смягчён, чтобы сохранить весь объект на кадре.",
+          magicBrushLabel: "Волшебная кисть",
+          brushCompare: "Сравнить",
+          brushModeCompare: "Сравнение",
+          brushModeRestore: "Восстановление",
+          brushModeErase: "Ластик",
+          brushSizeLabel: "Размер кисти",
+
+          previewGrid: "Сетка",
+          previewDark: "Тёмный",
+          previewLight: "Светлый",
+
+          mockupHintDesktop: "Демо-превью · перетащите скриншот или нажмите Ctrl+V",
+          mockupHintMobile: "Выберите скриншот · PNG, JPEG и WebP",
+          mockupUploadDesktop: "Загрузить скриншот",
+          mockupUploadMobile: "Выберите скриншот",
+          backdropLabel: "Фон",
+          themeGraphite: "Матовый графит",
+          themeTitanium: "Шлиф. титан",
+          themeMist: "Атм. дымка",
+          paddingLabel: "Отступы",
+          radiusLabel: "Скругление углов",
+          shadowLabel: "Тень",
+          tiltXLabel: "3D-наклон Pitch (X)",
+          tiltYLabel: "3D-наклон Yaw (Y)",
+          tiltFlat: "Плоско",
+          exportScaleLabel: "Масштаб экспорта",
+          demoSubtitle: "Студийная точность и скорость в одном минималистичном окне.",
+
+          convTitle: "Конвертер и сжатие фото",
+          convDropAria: "Загрузите фото для сжатия",
+          convDropTitleDesktop: "Добавьте изображение",
+          convDropDescDesktop: "Выберите файл, перетащите его сюда или вставьте через <span class=\"kbd\">Ctrl+V</span>.",
+          convPreviewAlt: "Предпросмотр результата",
+          statOrig: "Исходник",
+          statOutput: "Результат",
+          statSaved: "Экономия",
+          formatLabel: "Формат вывода",
+          qualityLabel: "Качество",
+          qualityNotePng: "PNG сохраняет максимум деталей без потерь.",
+          qualityNoteLossy: "Идеальный баланс резкости и компактности.",
+          sizeLabel: "Размер (пиксели)",
+          aspectLocked: "Пропорции 1:1",
+          widthLabel: "Ширина",
+          heightLabel: "Высота",
+          presetOriginal: "Оригинал",
+          jpegBgLabel: "Подложка для JPEG",
+          jpegBgDark: "Титан (#0B0C0E)",
+          jpegBgWhite: "Белый (#FFFFFF)",
+
+          footerTag: "VANTA Studio · Часть экосистемы VANTA",
+
+          toastLinkCopied: "Ссылка скопирована — отправьте другу",
+          toastSelectImage: "Выберите файл изображения",
+          toastPasted: "Изображение вставлено",
+          toastEditsReset: "Ручные правки сброшены",
+          toastCanceled: "Обработка отменена",
+          toastAutoSoftened: "Контур смягчён автоматически для сохранения объекта",
+          toastDoneIn: (s) => `Готово за ${s} сек`,
+          toastPngSaved: "PNG с прозрачностью сохранён",
+          toastMockupSaved: (w, h) => `PNG ${w}×${h} сохранён`,
+          toastCopyUnsupported: "Копирование PNG не поддерживается",
+          toastMockupCopied: "Мокап скопирован в буфер обмена",
+          toastClipboardPerm: "Разрешите доступ к буферу обмена",
+          toastFileSaved: (ext) => `Файл .${ext} сохранён`,
+
+          errOpenImage: "Не удалось открыть изображение.",
+          errTimeout: "Превышено время ожидания. Попробуйте ещё раз.",
+          errTimeoutExpress: "Превышено время ожидания. Проверьте соединение или выберите режим Express.",
+          errTimeoutProcess: "Превышено время обработки. Попробуйте режим Express.",
+          errBgGeneric: "Не удалось завершить обработку. Проверьте соединение и попробуйте ещё раз.",
+          errLoadResult: "Не удалось обработать результат",
+          errEmptyMask: "Пустая маска от модели",
+          errConnectTimeout: "Таймаут подключения",
+          errServerUnavailable: "Сервер обработки недоступен",
+          errSegmentation: "Не удалось выполнить сегментацию",
+        },
+
+        en: {
+          metaDesc: "Instant studio processing with no queues or compression. 4K background removal, Apple Keynote mockups, and smart image compression.",
+          tabsAria: "VANTA Studio tools",
+          tabBgLong: "AI Cutout",
+          tabBgShort: "Cutout",
+          tabMockupLong: "Apple Mockup",
+          tabMockupShort: "Mockup",
+          tabConvLong: "Compressor",
+          tabConvShort: "Compress",
+
+          bgTitle: "AI Cutout in 4K",
+          privacySubtitle: "Instant studio processing with no queues or compression. Your files stay on your device and are never stored or shared.",
+          bgModeLabel: "Mode:",
+          ultraDesktopOnly: "Available on desktop",
+          bgModeHintMobile: "Fast mobile engine with crisp edge precision",
+          bgModeHintUltra: "Maximum precision for skin, hands, hair, and fine details",
+          bgModeHintExpress: "Faster processing with clean, crisp edges",
+
+          bgDropAria: "Upload a photo to remove its background",
+          bgDropTitleDesktop: "Drop your photo here",
+          bgDropDescDesktop: "Supports PNG, JPEG, and WebP. Click to browse or paste with <span class=\"kbd\">Ctrl+V</span>.",
+          dropTitleMobile: "Upload a photo from your library",
+          dropDescMobile: "Supports PNG, JPEG, and WebP in original quality",
+
+          btnUploadPhoto: "Upload Photo",
+          btnCancel: "Cancel",
+          btnRetry: "Retry",
+          btnRestore: "Restore",
+          btnErase: "Erase",
+          btnReset: "Reset",
+          btnNewPhoto: "New Photo",
+          btnShare: "Share",
+          btnSavePng: "Save PNG",
+          btnSave: "Save",
+          btnDemo: "Demo",
+          btnCopyClipboard: "Copy to Clipboard",
+          shareTitle: "Share link",
+
+          progressPrep: "Preparing Neural Engine…",
+          progressProc: "Processing in high quality…",
+          secUnit: "sec",
+
+          badgeBefore: "Before",
+          badgeAfter: "After",
+          bgResultAria: "Cutout result",
+          bgBeforeAlt: "Original image",
+          compareHandleAria: "Before and after comparison",
+
+          edgeDensityLabel: "Edge Density",
+          edgeAutoLabel: "0% (Auto)",
+          edgeHelperDefault: "Tightens semi-transparent edges around hands and objects to remove halos.",
+          edgeHelperAuto: "Threshold softened automatically to preserve the full subject.",
+          magicBrushLabel: "Magic Brush",
+          brushCompare: "Compare",
+          brushModeCompare: "Compare",
+          brushModeRestore: "Restore",
+          brushModeErase: "Erase",
+          brushSizeLabel: "Brush Size",
+
+          previewGrid: "Grid",
+          previewDark: "Dark",
+          previewLight: "Light",
+
+          mockupHintDesktop: "Demo preview · drop a screenshot or press Ctrl+V",
+          mockupHintMobile: "Select a screenshot · PNG, JPEG, and WebP",
+          mockupUploadDesktop: "Upload Screenshot",
+          mockupUploadMobile: "Upload Photo",
+          backdropLabel: "Backdrop",
+          themeGraphite: "Matte Graphite",
+          themeTitanium: "Brushed Titanium",
+          themeMist: "Studio Mist",
+          paddingLabel: "Padding",
+          radiusLabel: "Corner Radius",
+          shadowLabel: "Shadow",
+          tiltXLabel: "3D Tilt Pitch (X)",
+          tiltYLabel: "3D Tilt Yaw (Y)",
+          tiltFlat: "Flat",
+          exportScaleLabel: "Export Scale",
+          demoSubtitle: "Studio precision and speed in one minimal window.",
+
+          convTitle: "Image Compressor",
+          convDropAria: "Upload a photo to compress",
+          convDropTitleDesktop: "Add an image",
+          convDropDescDesktop: "Browse for a file, drag it here, or paste with <span class=\"kbd\">Ctrl+V</span>.",
+          convPreviewAlt: "Output preview",
+          statOrig: "Original",
+          statOutput: "Output",
+          statSaved: "Saved",
+          formatLabel: "Output Format",
+          qualityLabel: "Quality",
+          qualityNotePng: "PNG preserves maximum detail losslessly.",
+          qualityNoteLossy: "Optimal balance of sharpness and file size.",
+          sizeLabel: "Dimensions (px)",
+          aspectLocked: "Aspect Locked",
+          widthLabel: "Width",
+          heightLabel: "Height",
+          presetOriginal: "Original",
+          jpegBgLabel: "JPEG Backdrop",
+          jpegBgDark: "Titanium (#0B0C0E)",
+          jpegBgWhite: "White (#FFFFFF)",
+
+          footerTag: "VANTA Studio · Part of the VANTA ecosystem",
+
+          toastLinkCopied: "Link copied — ready to share",
+          toastSelectImage: "Please select an image file",
+          toastPasted: "Image pasted",
+          toastEditsReset: "Brush edits reset",
+          toastCanceled: "Processing canceled",
+          toastAutoSoftened: "Edges softened automatically to preserve the subject",
+          toastDoneIn: (s) => `Done in ${s} sec`,
+          toastPngSaved: "Transparent PNG saved",
+          toastMockupSaved: (w, h) => `PNG ${w}×${h} saved`,
+          toastCopyUnsupported: "PNG clipboard copy isn't supported",
+          toastMockupCopied: "Mockup copied to clipboard",
+          toastClipboardPerm: "Allow clipboard access to copy",
+          toastFileSaved: (ext) => `.${ext} file saved`,
+
+          errOpenImage: "Could not open this image.",
+          errTimeout: "Request timed out. Please try again.",
+          errTimeoutExpress: "Request timed out. Check your connection or try Express mode.",
+          errTimeoutProcess: "Processing timed out. Try Express mode.",
+          errBgGeneric: "Could not complete processing. Check your connection and try again.",
+          errLoadResult: "Could not decode the output image",
+          errEmptyMask: "Model returned an empty mask",
+          errConnectTimeout: "Connection timed out",
+          errServerUnavailable: "Processing server is unavailable",
+          errSegmentation: "Segmentation failed",
+        },
+      };
+
+      function detectInitialLang() {
+        try {
+          const saved = localStorage.getItem("vanta-lang");
+          if (saved === "ru" || saved === "en") return saved;
+        } catch { /* ignore */ }
+        const nav = (navigator.language || navigator.userLanguage || "").toLowerCase();
+        return nav.startsWith("ru") ? "ru" : "en";
+      }
+
+      let currentLang = detectInitialLang();
+      const t = (key) => (I18N[currentLang] && I18N[currentLang][key] !== undefined ? I18N[currentLang][key] : I18N.en[key]);
+
+      // Force immediate GPU/RAM release for temporary offscreen canvases (crucial on iOS Safari)
       function releaseCanvas(canvas) {
         if (!canvas) return;
         try {
@@ -2116,7 +2392,7 @@ a
           img.onload = () => resolve({ img, url });
           img.onerror = () => {
             URL.revokeObjectURL(url);
-            reject(new Error("Не удалось открыть изображение."));
+            reject(new Error(t("errOpenImage")));
           };
           img.src = url;
         });
@@ -2133,72 +2409,12 @@ a
         setTimeout(() => URL.revokeObjectURL(url), 1600);
       }
 
-      // Native iOS / Android Share Sheet saver (opens "Save Image" to Photos in one tap!)
-      async function saveOrShareImageBlob(blob, filename, mimeType = "image/png") {
-        if (!blob) return;
-        if (isMobile && typeof File !== "undefined" && typeof navigator.share === "function") {
-          try {
-            const file = new File([blob], filename, { type: mimeType });
-            if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
-              await navigator.share({ files: [file] });
-              showToast("Сохранено");
-              return;
-            }
-          } catch (err) {
-            if (err && err.name === "AbortError") return;
-          }
-        }
-        triggerDownload(blob, filename);
-        showToast(isMobile ? "Файл готов" : "Файл сохранён");
-      }
-
       function withTimeout(promise, ms, message) {
         let timer;
         const timeoutPromise = new Promise((_, reject) => {
           timer = setTimeout(() => reject(new Error(message)), ms);
         });
         return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timer));
-      }
-
-      // Promise that rejects only if no response/progress arrives for `idleMs`
-      function withIdleTimeout(executor, idleMs, message) {
-        return new Promise((resolve, reject) => {
-          let settled = false;
-          let timer = setTimeout(() => {
-            if (!settled) {
-              settled = true;
-              reject(new Error(message));
-            }
-          }, idleMs);
-
-          const touch = () => {
-            if (settled) return;
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-              if (!settled) {
-                settled = true;
-                reject(new Error(message));
-              }
-            }, idleMs);
-          };
-
-          Promise.resolve()
-            .then(() => executor(touch))
-            .then((val) => {
-              if (!settled) {
-                settled = true;
-                clearTimeout(timer);
-                resolve(val);
-              }
-            })
-            .catch((err) => {
-              if (!settled) {
-                settled = true;
-                clearTimeout(timer);
-                reject(err);
-              }
-            });
-        });
       }
 
       function decodeFloat16(h) {
@@ -2319,7 +2535,7 @@ a
         probe.src = "./vanta-logo.png";
       })();
 
-      /* ----------------------------- Share Link Button ----------------------------- */
+      /* ----------------------------- Share Button ----------------------------- */
       async function copyShareLink() {
         const url = window.location.href;
         try {
@@ -2336,11 +2552,11 @@ a
             ta.remove();
           }
         } catch { /* silent */ }
-        showToast("Ссылка скопирована — отправьте другу");
+        showToast(t("toastLinkCopied"));
       }
       $$(".js-share-btn").forEach((btn) => btn.addEventListener("click", copyShareLink));
 
-      /* ----------------------------- Desktop Spotlight Cursor ----------------------------- */
+      /* ----------------------------- Linear / Apple Spotlight Cursor ----------------------------- */
       const rootStyle = document.documentElement.style;
       const cards = $$(".glass-card");
       let spotRaf = null;
@@ -2405,7 +2621,7 @@ a
         zoneEl.addEventListener("drop", (e) => {
           const file = e.dataTransfer?.files?.[0];
           if (file && file.type.startsWith("image/")) onFile(file);
-          else showToast("Выберите файл изображения");
+          else showToast(t("toastSelectImage"));
         });
         inputEl.addEventListener("change", () => {
           const file = inputEl.files?.[0];
@@ -2417,7 +2633,7 @@ a
       window.addEventListener("dragover", (e) => e.preventDefault());
       window.addEventListener("drop", (e) => e.preventDefault());
 
-      /* ----------------------------- Liquid Glass Pill Tabs ----------------------------- */
+      /* ----------------------------- Tabs ----------------------------- */
       let activeTab = "bg";
       const tabButtons = $$(".tab-btn");
       const tabIndicator = $("#tabIndicator");
@@ -2435,7 +2651,7 @@ a
         activeTab = id;
         tabButtons.forEach((btn) => btn.setAttribute("aria-selected", String(btn.dataset.tab === id)));
         $$(".tab-panel").forEach((panel) => panel.classList.toggle("active", panel.id === `panel-${id}`));
-        if (id !== "bg") hideBrushOverlays();
+        if (id !== "bg") hideBrushCursor();
         updateIndicator();
         if (id === "mockup") scheduleMockupRender();
       }
@@ -2457,19 +2673,17 @@ a
             if (activeTab === "bg") handleBgFile(file);
             else if (activeTab === "mockup") handleMockupFile(file);
             else if (activeTab === "convert") handleConvFile(file);
-            showToast("Изображение вставлено");
+            showToast(t("toastPasted"));
             break;
           }
         }
       });
 
       /* ===================================================================
-         TAB 1: NEXT-GEN AI BACKGROUND REMOVAL
-                - Desktop: BiRefNet-1024 (WebGPU) -> BiRefNet-512 -> RMBG-1.4
-                - Mobile:  RMBG-1.4 (q8, WASM, 1024px) -> 12s idle fallback -> isnet_quint8
-                - Connected Components Island Removal (256x256 BFS, keep > 4% of main)
-                - Multi-source BFS Color Decontamination (removes fur/hair halos)
-                - Alpha Curve + Empty-Frame Guard + Magic Brush w/ Touch Offset & 2x Loupe
+         TAB 1: DUAL-ENGINE AI BACKGROUND REMOVAL
+                - Desktop (!isMobile): @huggingface/transformers (BiRefNet / RMBG)
+                - Mobile (isMobile):   @imgly/background-removal@1.7.0 (isnet_quint8,
+                                       single-threaded, max 1280px, strict RAM cleanup)
          =================================================================== */
       const HF_CDNS = [
         "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1",
@@ -2480,7 +2694,6 @@ a
         "https://unpkg.com/@imgly/background-removal@1.7.0?module",
       ];
       const CDN_TIMEOUT_MS = 8000;
-      const MOBILE_RMBG_IDLE_MS = 12000;
       const PROCESS_TIMEOUT_MS = 65000;
 
       const bgState = {
@@ -2501,23 +2714,25 @@ a
         startTime: 0,
         visualPct: 0,
         hasRealProgress: false,
+        progressPhase: "prep",
+        lastErrorKey: null,
         hasResult: false,
         imgW: 0,
         imgH: 0,
-        origRgba: null,        // Original pristine RGB (used by Restore brush)
-        decontamRgba: null,    // Halo-free color-decontaminated RGB (used for cutout display/export)
-        rawAlpha: null,        // Island-cleaned & normalized neural alpha (0..255)
+        origRgba: null,
+        rawAlpha: null,
         curveLut: new Uint8Array(256),
         overrideAlpha: null,
         overrideWeight: null,
         outImageData: null,
         edgeDensity: 65,
+        edgeAutoBypassed: false,
         brushMode: "compare",
         brushSize: 44,
         hasEdits: false,
         isPainting: false,
         lastPaintPt: null,
-        previewBg: "checker",
+        elapsedLabel: "",
       };
 
       const bgDropzone = $("#bgDropzone");
@@ -2545,26 +2760,51 @@ a
       const valBrushMode = $("#valBrushMode");
       const btnResetEdits = $("#btnResetEdits");
       const brushCursor = $("#brushCursor");
-      const brushLoupe = $("#brushLoupe");
-      const brushLoupeCanvas = $("#brushLoupeCanvas");
-      const brushLoupeCtx = brushLoupeCanvas.getContext("2d");
       const btnModeUltra = $("#btnModeUltra");
 
       function syncBgModeUI() {
         if (isMobile) {
           bgState.mode = "express";
           btnModeUltra.disabled = true;
+          btnModeUltra.title = t("ultraDesktopOnly");
+        } else {
+          btnModeUltra.removeAttribute("title");
         }
         $$("[data-ai-mode]").forEach((b) => {
           b.classList.toggle("active", b.dataset.aiMode === bgState.mode);
         });
         bgModeHint.textContent = isMobile
-          ? "Точное удаление фона и чистые края для шерсти и деталей"
+          ? t("bgModeHintMobile")
           : bgState.mode === "ultra"
-            ? "Максимальная точность для шерсти, рук, волос и сложных текстур"
-            : "Ускоренная обработка с сохранением чёткого контура";
+            ? t("bgModeHintUltra")
+            : t("bgModeHintExpress");
       }
-      syncBgModeUI();
+
+      function syncEdgeUI() {
+        if (bgState.edgeAutoBypassed) {
+          valEdgeDensity.textContent = t("edgeAutoLabel");
+          edgeHelperNote.textContent = t("edgeHelperAuto");
+        } else {
+          valEdgeDensity.textContent = `${bgState.edgeDensity}%`;
+          edgeHelperNote.textContent = t("edgeHelperDefault");
+        }
+      }
+
+      function syncBrushModeLabel() {
+        const mode = bgState.brushMode;
+        valBrushMode.textContent =
+          mode === "restore"
+            ? t("brushModeRestore")
+            : mode === "erase"
+              ? t("brushModeErase")
+              : t("brushModeCompare");
+      }
+
+      function syncBgMeta() {
+        if (bgState.hasResult && bgState.elapsedLabel) {
+          bgMeta.textContent = `${bgState.imgW} × ${bgState.imgH} px · PNG · ${bgState.elapsedLabel} ${t("secUnit")}`;
+        }
+      }
 
       $("#bgBrowseBtn").addEventListener("click", () => bgFileInput.click());
       bindDropzone(bgDropzone, bgFileInput, handleBgFile);
@@ -2580,239 +2820,13 @@ a
       $$("[data-preview-bg]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const mode = btn.dataset.previewBg;
-          bgState.previewBg = mode;
           $$("[data-preview-bg]").forEach((b) => b.classList.toggle("active", b === btn));
           compareStage.classList.remove("checker", "solid-dark", "solid-white");
           compareStage.classList.add(mode);
         });
       });
 
-      /* -------- 1. Connected Components / Island Removal (256x256 BFS) -------- */
-      function removeSmallIslands(rawAlpha, W, H) {
-        const scale = Math.min(1, 256 / Math.max(W, H));
-        const sw = Math.max(8, Math.round(W * scale));
-        const sh = Math.max(8, Math.round(H * scale));
-        const sCount = sw * sh;
-
-        let sCanvas = null, sOut = null, keepCanvas = null, fullCanvas = null;
-        try {
-          sCanvas = document.createElement("canvas");
-          sCanvas.width = W;
-          sCanvas.height = H;
-          const sctx = sCanvas.getContext("2d");
-          const sImg = sctx.createImageData(W, H);
-          const sd = sImg.data;
-          for (let i = 0; i < W * H; i++) {
-            const a = rawAlpha[i];
-            const p = i * 4;
-            sd[p] = a; sd[p + 1] = a; sd[p + 2] = a; sd[p + 3] = 255;
-          }
-          sctx.putImageData(sImg, 0, 0);
-
-          sOut = document.createElement("canvas");
-          sOut.width = sw;
-          sOut.height = sh;
-          const octx = sOut.getContext("2d", { willReadFrequently: true });
-          octx.imageSmoothingEnabled = true;
-          octx.imageSmoothingQuality = "medium";
-          octx.drawImage(sCanvas, 0, 0, sw, sh);
-          releaseCanvas(sCanvas);
-          sCanvas = null;
-
-          const smallData = octx.getImageData(0, 0, sw, sh).data;
-          const fg = new Uint8Array(sCount);
-          for (let i = 0; i < sCount; i++) {
-            fg[i] = smallData[i * 4] >= 64 ? 1 : 0;
-          }
-
-          const labels = new Int32Array(sCount);
-          const areas = [0];
-          const queue = new Int32Array(sCount);
-          let curLabel = 0;
-          let maxArea = 0;
-
-          for (let i = 0; i < sCount; i++) {
-            if (!fg[i] || labels[i] !== 0) continue;
-            curLabel++;
-            let area = 0;
-            let head = 0, tail = 0;
-            labels[i] = curLabel;
-            queue[tail++] = i;
-
-            while (head < tail) {
-              const idx = queue[head++];
-              area++;
-              const x = idx % sw;
-              const y = (idx - x) / sw;
-
-              if (x > 0) {
-                const n = idx - 1;
-                if (fg[n] && labels[n] === 0) { labels[n] = curLabel; queue[tail++] = n; }
-              }
-              if (x < sw - 1) {
-                const n = idx + 1;
-                if (fg[n] && labels[n] === 0) { labels[n] = curLabel; queue[tail++] = n; }
-              }
-              if (y > 0) {
-                const n = idx - sw;
-                if (fg[n] && labels[n] === 0) { labels[n] = curLabel; queue[tail++] = n; }
-              }
-              if (y < sh - 1) {
-                const n = idx + sw;
-                if (fg[n] && labels[n] === 0) { labels[n] = curLabel; queue[tail++] = n; }
-              }
-            }
-
-            areas.push(area);
-            if (area > maxArea) maxArea = area;
-          }
-
-          if (maxArea === 0 || maxArea < sCount * 0.005) return rawAlpha;
-
-          const minKeepArea = Math.max(8, maxArea * 0.04);
-          const keep = new Uint8Array(sCount);
-          for (let i = 0; i < sCount; i++) {
-            const lbl = labels[i];
-            if (lbl > 0 && areas[lbl] >= minKeepArea) keep[i] = 1;
-          }
-
-          // Dilate keep mask by 2px so wispy fur & whiskers right next to main subject remain untouched
-          const dilated = new Uint8Array(sCount);
-          const rad = 2;
-          for (let y = 0; y < sh; y++) {
-            const y0 = Math.max(0, y - rad);
-            const y1 = Math.min(sh - 1, y + rad);
-            for (let x = 0; x < sw; x++) {
-              if (!keep[y * sw + x]) continue;
-              const x0 = Math.max(0, x - rad);
-              const x1 = Math.min(sw - 1, x + rad);
-              for (let ny = y0; ny <= y1; ny++) {
-                const row = ny * sw;
-                for (let nx = x0; nx <= x1; nx++) dilated[row + nx] = 1;
-              }
-            }
-          }
-
-          keepCanvas = document.createElement("canvas");
-          keepCanvas.width = sw;
-          keepCanvas.height = sh;
-          const kctx = keepCanvas.getContext("2d");
-          const kImg = kctx.createImageData(sw, sh);
-          const kd = kImg.data;
-          for (let i = 0; i < sCount; i++) {
-            const v = dilated[i] ? 255 : 0;
-            const p = i * 4;
-            kd[p] = v; kd[p + 1] = v; kd[p + 2] = v; kd[p + 3] = 255;
-          }
-          kctx.putImageData(kImg, 0, 0);
-
-          fullCanvas = document.createElement("canvas");
-          fullCanvas.width = W;
-          fullCanvas.height = H;
-          const fctx = fullCanvas.getContext("2d", { willReadFrequently: true });
-          fctx.imageSmoothingEnabled = true;
-          fctx.imageSmoothingQuality = "high";
-          fctx.drawImage(keepCanvas, 0, 0, W, H);
-          const fullKeep = fctx.getImageData(0, 0, W, H).data;
-
-          const cleaned = new Uint8ClampedArray(W * H);
-          for (let i = 0; i < W * H; i++) {
-            const k = fullKeep[i * 4];
-            cleaned[i] = k < 16 ? 0 : k > 238 ? rawAlpha[i] : Math.round((rawAlpha[i] * k) / 255);
-          }
-          return cleaned;
-        } finally {
-          releaseCanvas(sCanvas);
-          releaseCanvas(sOut);
-          releaseCanvas(keepCanvas);
-          releaseCanvas(fullCanvas);
-        }
-      }
-
-      /* -------- 2. Fast Multi-Source BFS Color Decontamination (removes background halos) -------- */
-      function decontaminateEdges(origRgba, alphaArr, W, H) {
-        const count = W * H;
-        const out = new Uint8ClampedArray(origRgba);
-
-        const dist = new Int16Array(count);
-        dist.fill(-1);
-        const queue = new Int32Array(count);
-        const nearestIdx = new Int32Array(count);
-        let head = 0, tail = 0;
-
-        // Seed BFS with solid interior boundary pixels (alpha >= 240 bordering alpha < 240)
-        for (let y = 0; y < H; y++) {
-          const row = y * W;
-          for (let x = 0; x < W; x++) {
-            const i = row + x;
-            if (alphaArr[i] < 240) continue;
-            const bordersEdge =
-              (x > 0 && alphaArr[i - 1] < 240) ||
-              (x < W - 1 && alphaArr[i + 1] < 240) ||
-              (y > 0 && alphaArr[i - W] < 240) ||
-              (y < H - 1 && alphaArr[i + W] < 240);
-            if (bordersEdge) {
-              dist[i] = 0;
-              nearestIdx[i] = i;
-              queue[tail++] = i;
-            }
-          }
-        }
-
-        if (tail === 0) return out;
-
-        const maxDist = 14;
-        while (head < tail) {
-          const idx = queue[head++];
-          const d = dist[idx];
-          if (d >= maxDist) continue;
-          const x = idx % W;
-          const y = (idx - x) / W;
-          const src = nearestIdx[idx];
-
-          if (x > 0) {
-            const n = idx - 1;
-            if (dist[n] === -1 && alphaArr[n] > 0 && alphaArr[n] < 240) {
-              dist[n] = d + 1; nearestIdx[n] = src; queue[tail++] = n;
-            }
-          }
-          if (x < W - 1) {
-            const n = idx + 1;
-            if (dist[n] === -1 && alphaArr[n] > 0 && alphaArr[n] < 240) {
-              dist[n] = d + 1; nearestIdx[n] = src; queue[tail++] = n;
-            }
-          }
-          if (y > 0) {
-            const n = idx - W;
-            if (dist[n] === -1 && alphaArr[n] > 0 && alphaArr[n] < 240) {
-              dist[n] = d + 1; nearestIdx[n] = src; queue[tail++] = n;
-            }
-          }
-          if (y < H - 1) {
-            const n = idx + W;
-            if (dist[n] === -1 && alphaArr[n] > 0 && alphaArr[n] < 240) {
-              dist[n] = d + 1; nearestIdx[n] = src; queue[tail++] = n;
-            }
-          }
-        }
-
-        // Replace RGB on semi-transparent boundary pixels with nearest solid object color
-        for (let i = 0; i < count; i++) {
-          const a = alphaArr[i];
-          if (a <= 0 || a >= 240) continue;
-          if (dist[i] <= 0) continue;
-          const srcP = nearestIdx[i] * 4;
-          const dstP = i * 4;
-          const mix = 1 - Math.pow(a / 240, 1.8);
-          out[dstP] = Math.round(origRgba[dstP] * (1 - mix) + origRgba[srcP] * mix);
-          out[dstP + 1] = Math.round(origRgba[dstP + 1] * (1 - mix) + origRgba[srcP + 1] * mix);
-          out[dstP + 2] = Math.round(origRgba[dstP + 2] * (1 - mix) + origRgba[srcP + 2] * mix);
-        }
-
-        return out;
-      }
-
-      /* -------- Alpha Curve LUT -------- */
+      /* -------- Alpha Curve LUT (density 0 = raw; 65 = <35->0, >140->255) -------- */
       function buildAlphaLut(density) {
         const s = Math.max(0, Math.min(100, density));
         const lut = bgState.curveLut;
@@ -2835,8 +2849,8 @@ a
           if (i <= low) lut[i] = 0;
           else if (i >= high) lut[i] = 255;
           else {
-            const t = (i - low) / span;
-            lut[i] = Math.round(t * t * (3 - 2 * t) * 255);
+            const tVal = (i - low) / span;
+            lut[i] = Math.round(tVal * tVal * (3 - 2 * tVal) * 255);
           }
         }
       }
@@ -2844,7 +2858,7 @@ a
 
       function renderMaskedResult({ allowAutoGuard = false } = {}) {
         if (!bgState.hasResult || !bgState.outImageData) return false;
-        const { origRgba, decontamRgba, rawAlpha, overrideAlpha, overrideWeight, outImageData } = bgState;
+        const { origRgba, rawAlpha, overrideAlpha, overrideWeight, outImageData } = bgState;
         const count = bgState.imgW * bgState.imgH;
 
         let autoBypassed = false;
@@ -2857,9 +2871,9 @@ a
           if (denseCount < count * 0.01) {
             autoBypassed = true;
             bgState.edgeDensity = 0;
+            bgState.edgeAutoBypassed = true;
             rangeEdgeDensity.value = 0;
-            valEdgeDensity.textContent = "0% (Авто)";
-            edgeHelperNote.textContent = "Порог автоматически смягчён, чтобы сохранить весь объект на кадре.";
+            syncEdgeUI();
             buildAlphaLut(0);
           }
         }
@@ -2870,19 +2884,13 @@ a
           const p = i * 4;
           const baseA = curveLut[rawAlpha[i]];
           const ow = overrideWeight[i];
-          if (ow === 0) {
-            dst[p] = decontamRgba[p];
-            dst[p + 1] = decontamRgba[p + 1];
-            dst[p + 2] = decontamRgba[p + 2];
-            dst[p + 3] = baseA;
-          } else {
-            const inv = 255 - ow;
-            // Blend decontaminated RGB smoothly back toward pristine origRgba where user painted Restore
-            dst[p] = ((decontamRgba[p] * inv + origRgba[p] * ow + 127) / 255) | 0;
-            dst[p + 1] = ((decontamRgba[p + 1] * inv + origRgba[p + 1] * ow + 127) / 255) | 0;
-            dst[p + 2] = ((decontamRgba[p + 2] * inv + origRgba[p + 2] * ow + 127) / 255) | 0;
-            dst[p + 3] = ((baseA * inv + overrideAlpha[i] * ow + 127) / 255) | 0;
-          }
+          const finalA = ow === 0
+            ? baseA
+            : ((baseA * (255 - ow) + overrideAlpha[i] * ow + 127) / 255) | 0;
+          dst[p] = origRgba[p];
+          dst[p + 1] = origRgba[p + 1];
+          dst[p + 2] = origRgba[p + 2];
+          dst[p + 3] = finalA;
         }
         bgResultCtx.putImageData(outImageData, 0, 0);
         return autoBypassed;
@@ -2892,8 +2900,8 @@ a
       rangeEdgeDensity.addEventListener("input", () => {
         const val = Number(rangeEdgeDensity.value);
         bgState.edgeDensity = val;
-        valEdgeDensity.textContent = `${val}%`;
-        edgeHelperNote.textContent = "Чистые края без островков и фонового ореола.";
+        bgState.edgeAutoBypassed = false;
+        syncEdgeUI();
         buildAlphaLut(val);
         if (!edgeRaf) {
           edgeRaf = requestAnimationFrame(() => {
@@ -2903,7 +2911,7 @@ a
         }
       });
 
-      /* -------- Before/After Split & Magic Brush with Touch Offset + 2x Loupe -------- */
+      /* -------- Before/After Split & Magic Brush -------- */
       function setSplit(pct) {
         const clamped = Math.max(0, Math.min(100, pct));
         bgState.split = clamped;
@@ -2911,10 +2919,7 @@ a
         compareHandle.setAttribute("aria-valuenow", String(Math.round(clamped)));
       }
 
-      function hideBrushOverlays() {
-        brushCursor.classList.remove("visible");
-        brushLoupe.classList.remove("visible");
-      }
+      function hideBrushCursor() { brushCursor.classList.remove("visible"); }
 
       function updateBrushCursorStyle() {
         brushCursor.style.width = `${bgState.brushSize}px`;
@@ -2930,9 +2935,9 @@ a
         const isBrush = mode === "restore" || mode === "erase";
         compareStage.classList.toggle("brush-active", isBrush);
         brushControlsRow.style.display = isBrush ? "flex" : "none";
-        valBrushMode.textContent = mode === "restore" ? "Восстановление" : mode === "erase" ? "Ластик" : "Сравнение";
+        syncBrushModeLabel();
         updateBrushCursorStyle();
-        if (!isBrush) hideBrushOverlays();
+        if (!isBrush) hideBrushCursor();
       }
 
       $$("#brushModeSeg [data-brush-mode]").forEach((btn) => {
@@ -2952,7 +2957,7 @@ a
         bgState.hasEdits = false;
         btnResetEdits.disabled = true;
         renderMaskedResult({ allowAutoGuard: false });
-        showToast("Ручные правки сброшены");
+        showToast(t("toastEditsReset"));
       });
 
       function clientToCanvasPoint(clientX, clientY) {
@@ -2963,61 +2968,6 @@ a
           y: (clientY - rect.top) * (bgResultCanvas.height / rect.height),
           scale: bgResultCanvas.width / rect.width,
         };
-      }
-
-      function drawLoupe(clientX, clientY, targetX, targetY) {
-        const size = 108;
-        const zoom = 2;
-        const lctx = brushLoupeCtx;
-        const pt = clientToCanvasPoint(targetX, targetY);
-        if (!pt) return;
-
-        // Place loupe above the target point, safely clamped inside viewport
-        const lx = Math.max(size / 2 + 8, Math.min(window.innerWidth - size / 2 - 8, targetX));
-        const desiredY = targetY - 82;
-        const ly = desiredY < size / 2 + 12 ? targetY + 86 : desiredY;
-        brushLoupe.style.left = `${lx}px`;
-        brushLoupe.style.top = `${ly}px`;
-        brushLoupe.classList.add("visible");
-
-        // Backdrop inside loupe matches selected preview background
-        lctx.clearRect(0, 0, size, size);
-        if (bgState.previewBg === "solid-white") {
-          lctx.fillStyle = "#F4F5F7";
-          lctx.fillRect(0, 0, size, size);
-        } else if (bgState.previewBg === "solid-dark") {
-          lctx.fillStyle = "#0B0C0E";
-          lctx.fillRect(0, 0, size, size);
-        } else {
-          lctx.fillStyle = "#111317";
-          lctx.fillRect(0, 0, size, size);
-          lctx.fillStyle = "#22252C";
-          const cell = 12;
-          for (let y = 0; y < size; y += cell) {
-            for (let x = 0; x < size; x += cell) {
-              if (((x / cell) + (y / cell)) % 2 === 0) lctx.fillRect(x, y, cell, cell);
-            }
-          }
-        }
-
-        const sampleHalf = (size / (2 * zoom)) * pt.scale;
-        lctx.imageSmoothingEnabled = true;
-        lctx.drawImage(
-          bgResultCanvas,
-          pt.x - sampleHalf, pt.y - sampleHalf, sampleHalf * 2, sampleHalf * 2,
-          0, 0, size, size
-        );
-
-        // Scaled brush ring inside loupe
-        const ringR = Math.min(size / 2 - 4, (bgState.brushSize / 2) * zoom);
-        lctx.beginPath();
-        lctx.arc(size / 2, size / 2, ringR, 0, Math.PI * 2);
-        lctx.strokeStyle = "rgba(255, 255, 255, 0.95)";
-        lctx.lineWidth = 1.5;
-        if (bgState.brushMode === "erase") lctx.setLineDash([4, 3]);
-        else lctx.setLineDash([]);
-        lctx.stroke();
-        lctx.setLineDash([]);
       }
 
       function paintDab(cx, cy, radiusImg, isRestore) {
@@ -3031,7 +2981,7 @@ a
 
         const r2 = radiusImg * radiusImg;
         const target = isRestore ? 255 : 0;
-        const { origRgba, decontamRgba, rawAlpha, overrideAlpha, overrideWeight, curveLut, outImageData } = bgState;
+        const { origRgba, rawAlpha, overrideAlpha, overrideWeight, curveLut, outImageData } = bgState;
         const dst = outImageData.data;
 
         for (let y = minY; y <= maxY; y++) {
@@ -3059,9 +3009,9 @@ a
             overrideWeight[idx] = Math.round(nextW * 255);
 
             const p = idx * 4;
-            dst[p] = Math.round(decontamRgba[p] * (1 - nextW) + origRgba[p] * nextW);
-            dst[p + 1] = Math.round(decontamRgba[p + 1] * (1 - nextW) + origRgba[p + 1] * nextW);
-            dst[p + 2] = Math.round(decontamRgba[p + 2] * (1 - nextW) + origRgba[p + 2] * nextW);
+            dst[p] = origRgba[p];
+            dst[p + 1] = origRgba[p + 1];
+            dst[p + 2] = origRgba[p + 2];
             dst[p + 3] = Math.round(baseA * (1 - nextW) + overrideAlpha[idx] * nextW);
           }
         }
@@ -3069,8 +3019,8 @@ a
         bgResultCtx.putImageData(outImageData, 0, 0, minX, minY, maxX - minX + 1, maxY - minY + 1);
       }
 
-      function paintStrokeTo(targetX, targetY) {
-        const pt = clientToCanvasPoint(targetX, targetY);
+      function paintStrokeTo(clientX, clientY) {
+        const pt = clientToCanvasPoint(clientX, clientY);
         if (!pt) return;
         const radiusImg = Math.max(2, (bgState.brushSize / 2) * pt.scale);
         const isRestore = bgState.brushMode === "restore";
@@ -3084,8 +3034,8 @@ a
           const step = Math.max(1.5, radiusImg * 0.28);
           const steps = Math.max(1, Math.ceil(dist / step));
           for (let i = 1; i <= steps; i++) {
-            const t = i / steps;
-            paintDab(bgState.lastPaintPt.x + dx * t, bgState.lastPaintPt.y + dy * t, radiusImg, isRestore);
+            const frac = i / steps;
+            paintDab(bgState.lastPaintPt.x + dx * frac, bgState.lastPaintPt.y + dy * frac, radiusImg, isRestore);
           }
         }
         bgState.lastPaintPt = { x: pt.x, y: pt.y };
@@ -3102,14 +3052,6 @@ a
         setSplit(((clientX - rect.left) / rect.width) * 100);
       }
 
-      function getBrushTarget(e) {
-        // Offset drawing point 46px above fingertip on touch devices so finger never covers work area
-        return {
-          tx: e.clientX,
-          ty: e.pointerType === "touch" ? e.clientY - 46 : e.clientY,
-        };
-      }
-
       compareStage.addEventListener("pointerdown", (e) => {
         if (!bgState.hasResult) return;
         compareStage.setPointerCapture(e.pointerId);
@@ -3117,15 +3059,13 @@ a
           draggingCompare = true;
           updateSplitFromClientX(e.clientX);
         } else {
-          const { tx, ty } = getBrushTarget(e);
           bgState.isPainting = true;
           bgState.lastPaintPt = null;
           updateBrushCursorStyle();
-          brushCursor.style.left = `${tx}px`;
-          brushCursor.style.top = `${ty}px`;
+          brushCursor.style.left = `${e.clientX}px`;
+          brushCursor.style.top = `${e.clientY}px`;
           brushCursor.classList.add("visible");
-          paintStrokeTo(tx, ty);
-          if (e.pointerType === "touch") drawLoupe(e.clientX, e.clientY, tx, ty);
+          paintStrokeTo(e.clientX, e.clientY);
         }
       });
 
@@ -3134,17 +3074,13 @@ a
         if (bgState.brushMode === "compare") {
           if (draggingCompare) updateSplitFromClientX(e.clientX);
         } else {
-          const { tx, ty } = getBrushTarget(e);
           if (e.pointerType !== "touch" || bgState.isPainting) {
             updateBrushCursorStyle();
-            brushCursor.style.left = `${tx}px`;
-            brushCursor.style.top = `${ty}px`;
+            brushCursor.style.left = `${e.clientX}px`;
+            brushCursor.style.top = `${e.clientY}px`;
             brushCursor.classList.add("visible");
           }
-          if (bgState.isPainting) {
-            paintStrokeTo(tx, ty);
-            if (e.pointerType === "touch") drawLoupe(e.clientX, e.clientY, tx, ty);
-          }
+          if (bgState.isPainting) paintStrokeTo(e.clientX, e.clientY);
         }
       });
 
@@ -3153,12 +3089,12 @@ a
           draggingCompare = false;
           bgState.isPainting = false;
           bgState.lastPaintPt = null;
-          if (e.pointerType === "touch") hideBrushOverlays();
+          if (e.pointerType === "touch") hideBrushCursor();
         });
       });
 
       compareStage.addEventListener("pointerleave", () => {
-        if (!bgState.isPainting) hideBrushOverlays();
+        if (!bgState.isPainting) hideBrushCursor();
       });
 
       compareHandle.addEventListener("keydown", (e) => {
@@ -3167,12 +3103,112 @@ a
         if (e.key === "ArrowRight") { e.preventDefault(); setSplit(bgState.split + 3); }
       });
 
-      /* -------- Loaders: @huggingface/transformers & @imgly fallback -------- */
+      /* -------- MOBILE ENGINE: @imgly/background-removal@1.7.0 (isnet_quint8, single-threaded) -------- */
+      async function loadImglyLib() {
+        if (bgState.imglyPromise) return bgState.imglyPromise;
+        bgState.imglyPromise = (async () => {
+          let lastErr = null;
+          for (const url of IMGLY_CDNS) {
+            try {
+              const mod = await withTimeout(
+                import(/* @vite-ignore */ url),
+                CDN_TIMEOUT_MS,
+                t("errConnectTimeout")
+              );
+              if (mod && (mod.removeBackground || mod.default)) return mod;
+            } catch (err) {
+              lastErr = err;
+            }
+          }
+          throw lastErr || new Error(t("errServerUnavailable"));
+        })();
+
+        try {
+          return await bgState.imglyPromise;
+        } catch (err) {
+          bgState.imglyPromise = null;
+          throw err;
+        }
+      }
+
+      async function runMobileEngine(inputBlob, W, H, isStale) {
+        const mod = await loadImglyLib();
+        if (isStale()) return null;
+        const removeBackground = mod.removeBackground || mod.default;
+
+        const progressMap = new Map();
+        const resultBlob = await withTimeout(
+          removeBackground(inputBlob, {
+            model: "isnet_quint8",
+            device: "cpu",
+            proxyToWorker: false,
+            output: { format: "image/png", quality: 1, type: "foreground" },
+            progress: (key, current, total) => {
+              if (isStale() || !total || total <= 0) return;
+              progressMap.set(key, { current, total });
+              let sumCur = 0, sumTot = 0;
+              progressMap.forEach((v) => { sumCur += v.current; sumTot += v.total; });
+              const ratio = Math.min(1, sumCur / sumTot);
+              if (String(key).includes("compute")) {
+                bgState.progressPhase = "proc";
+                bgProgressText.textContent = t("progressProc");
+                setDeterminateProgress(58 + ratio * 34);
+              } else {
+                bgState.progressPhase = "prep";
+                bgProgressText.textContent = t("progressPrep");
+                setDeterminateProgress(8 + ratio * 48);
+              }
+            },
+          }),
+          PROCESS_TIMEOUT_MS,
+          t("errTimeout")
+        );
+
+        if (isStale()) return null;
+
+        const tempUrl = URL.createObjectURL(resultBlob);
+        let tmpCanvas = null;
+        try {
+          const outImg = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error(t("errLoadResult")));
+            img.src = tempUrl;
+          });
+          if (isStale()) return null;
+
+          tmpCanvas = document.createElement("canvas");
+          tmpCanvas.width = W;
+          tmpCanvas.height = H;
+          const tctx = tmpCanvas.getContext("2d", { willReadFrequently: true });
+          tctx.imageSmoothingEnabled = true;
+          tctx.imageSmoothingQuality = "high";
+          tctx.drawImage(outImg, 0, 0, W, H);
+          const data = tctx.getImageData(0, 0, W, H).data;
+
+          const count = W * H;
+          const rawAlpha = new Uint8ClampedArray(count);
+          let maxA = 0;
+          for (let i = 0; i < count; i++) {
+            const a = data[i * 4 + 3];
+            rawAlpha[i] = a;
+            if (a > maxA) maxA = a;
+          }
+          outImg.src = "";
+          if (maxA === 0) throw new Error(t("errEmptyMask"));
+          return rawAlpha;
+        } finally {
+          URL.revokeObjectURL(tempUrl);
+          releaseCanvas(tmpCanvas);
+        }
+      }
+
+      /* -------- DESKTOP ENGINE: @huggingface/transformers (BiRefNet / RMBG) -------- */
       async function detectWebGPU() {
         if (bgState.webgpuInfo?.checked) return bgState.webgpuInfo.supported;
         let supported = false;
         try {
-          if (!isMobile && navigator.gpu) {
+          if (navigator.gpu) {
             const adapter = await navigator.gpu.requestAdapter();
             if (adapter && (adapter.limits?.maxStorageBuffersPerShaderStage || 0) >= 8) {
               supported = true;
@@ -3194,7 +3230,7 @@ a
               const mod = await withTimeout(
                 import(/* @vite-ignore */ url),
                 CDN_TIMEOUT_MS,
-                "Таймаут подключения"
+                t("errConnectTimeout")
               );
               if (mod && mod.AutoModel && mod.Tensor) {
                 if (mod.env) {
@@ -3210,7 +3246,7 @@ a
               lastErr = err;
             }
           }
-          throw lastErr || new Error("Сервер обработки недоступен");
+          throw lastErr || new Error(t("errServerUnavailable"));
         })();
 
         try {
@@ -3221,34 +3257,7 @@ a
         }
       }
 
-      async function loadImglyLib() {
-        if (bgState.imglyPromise) return bgState.imglyPromise;
-        bgState.imglyPromise = (async () => {
-          let lastErr = null;
-          for (const url of IMGLY_CDNS) {
-            try {
-              const mod = await withTimeout(
-                import(/* @vite-ignore */ url),
-                CDN_TIMEOUT_MS,
-                "Таймаут подключения"
-              );
-              if (mod && (mod.removeBackground || mod.default)) return mod;
-            } catch (err) {
-              lastErr = err;
-            }
-          }
-          throw lastErr || new Error("Сервер обработки недоступен");
-        })();
-
-        try {
-          return await bgState.imglyPromise;
-        } catch (err) {
-          bgState.imglyPromise = null;
-          throw err;
-        }
-      }
-
-      function getDesktopModelPlan(mode, hasWebGPU) {
+      function getModelPlan(mode, hasWebGPU) {
         if (mode === "ultra") {
           const list = [];
           if (hasWebGPU) {
@@ -3371,7 +3380,7 @@ a
             Object.values(candidate)[0];
         }
 
-        if (!candidate || !candidate.data) throw new Error("Пустой выход маски");
+        if (!candidate || !candidate.data) throw new Error(t("errEmptyMask"));
 
         const isFp16Raw = candidate.type === "float16" && candidate.data instanceof Uint16Array;
         const rawBuf = candidate.data;
@@ -3400,11 +3409,11 @@ a
             }
           }
         } else {
-          throw new Error("Неизвестный формат размерности маски");
+          throw new Error(t("errEmptyMask"));
         }
 
         const count = mw * mh;
-        if (count <= 0) throw new Error("Нулевой размер маски");
+        if (count <= 0) throw new Error(t("errEmptyMask"));
 
         const vals = new Float32Array(count);
         const readAt = (idx) => (isFp16Raw ? decodeFloat16(rawBuf[idx]) : Number(rawBuf[idx]));
@@ -3437,7 +3446,7 @@ a
           if (v > max) max = v;
         }
         if (finiteCount === 0 || Math.abs(max - min) < 1e-6) {
-          throw new Error("Плоская или пустая маска от модели");
+          throw new Error(t("errEmptyMask"));
         }
 
         const useSigmoid = (Boolean(spec?.isLogits) && (min < -0.01 || max > 1.05)) || min < -0.05;
@@ -3503,7 +3512,10 @@ a
           for (let i = 0; i < count; i++) {
             const a = norm[i];
             const p = i * 4;
-            sd[p] = a; sd[p + 1] = a; sd[p + 2] = a; sd[p + 3] = 255;
+            sd[p] = a;
+            sd[p + 1] = a;
+            sd[p + 2] = a;
+            sd[p + 3] = 255;
           }
           sctx.putImageData(sImg, 0, 0);
 
@@ -3517,7 +3529,9 @@ a
           const fd = fctx.getImageData(0, 0, targetW, targetH).data;
 
           const alphaOut = new Uint8ClampedArray(targetW * targetH);
-          for (let i = 0; i < alphaOut.length; i++) alphaOut[i] = fd[i * 4];
+          for (let i = 0; i < alphaOut.length; i++) {
+            alphaOut[i] = fd[i * 4];
+          }
           return alphaOut;
         } finally {
           releaseCanvas(maskSmall);
@@ -3525,10 +3539,14 @@ a
         }
       }
 
-      async function runTransformersPlan(plan, srcCanvas, W, H, isStale, idleTimeoutMs) {
-        const lib = await withTimeout(loadTransformersLib(), idleTimeoutMs, "Таймаут подключения");
+      async function runDesktopEngine(srcCanvas, W, H, isStale) {
+        const hasWebGPU = await detectWebGPU();
         if (isStale()) return null;
 
+        const lib = await loadTransformersLib();
+        if (isStale()) return null;
+
+        const plan = getModelPlan(bgState.mode, hasWebGPU);
         const progressMap = new Map();
         const ordered = [...plan];
         const loadedIdx = ordered.findIndex((p) => p.key === bgState.loadedModelKey && bgState.loadedModel);
@@ -3545,26 +3563,26 @@ a
           try {
             if (bgState.loadedModelKey !== spec.key || !bgState.loadedModel) {
               await disposeLoadedModel();
-              bgProgressText.textContent = "Подготовка Neural Engine…";
-              const model = await withIdleTimeout(
-                (touch) =>
-                  lib.AutoModel.from_pretrained(spec.id, {
-                    ...spec.opts,
-                    progress_callback: (evt) => {
-                      if (isStale() || !evt) return;
-                      touch();
-                      if (evt.status === "progress" && evt.file && evt.total > 0) {
-                        progressMap.set(evt.file, { loaded: evt.loaded || 0, total: evt.total });
-                        let sumL = 0, sumT = 0;
-                        progressMap.forEach((v) => { sumL += v.loaded; sumT += v.total; });
-                        const ratio = Math.min(1, sumL / sumT);
-                        bgProgressText.textContent = "Подготовка Neural Engine…";
-                        setDeterminateProgress(8 + ratio * 64);
-                      }
-                    },
-                  }),
-                idleTimeoutMs,
-                "Таймаут ответа движка"
+              bgState.progressPhase = "prep";
+              bgProgressText.textContent = t("progressPrep");
+              const model = await withTimeout(
+                lib.AutoModel.from_pretrained(spec.id, {
+                  ...spec.opts,
+                  progress_callback: (evt) => {
+                    if (isStale() || !evt) return;
+                    if (evt.status === "progress" && evt.file && evt.total > 0) {
+                      progressMap.set(evt.file, { loaded: evt.loaded || 0, total: evt.total });
+                      let sumL = 0, sumT = 0;
+                      progressMap.forEach((v) => { sumL += v.loaded; sumT += v.total; });
+                      const ratio = Math.min(1, sumL / sumT);
+                      bgState.progressPhase = "prep";
+                      bgProgressText.textContent = t("progressPrep");
+                      setDeterminateProgress(8 + ratio * 66);
+                    }
+                  },
+                }),
+                PROCESS_TIMEOUT_MS,
+                t("errTimeoutExpress")
               );
               if (isStale()) {
                 try { if (typeof model.dispose === "function") await model.dispose(); } catch { /* ignore */ }
@@ -3575,8 +3593,9 @@ a
               bgState.loadedSpec = spec;
             }
 
-            bgProgressText.textContent = "Обработка в высоком качестве…";
-            setDeterminateProgress(76);
+            bgState.progressPhase = "proc";
+            bgProgressText.textContent = t("progressProc");
+            setDeterminateProgress(78);
 
             inputTensor = buildInputTensor(lib, srcCanvas, spec);
             const inputName =
@@ -3587,7 +3606,7 @@ a
             outputs = await withTimeout(
               bgState.loadedModel({ [inputName]: inputTensor }),
               PROCESS_TIMEOUT_MS,
-              "Превышено время обработки"
+              t("errTimeoutProcess")
             );
             if (isStale()) return null;
 
@@ -3600,84 +3619,14 @@ a
             try { if (inputTensor && typeof inputTensor.dispose === "function") inputTensor.dispose(); } catch { /* ignore */ }
             try {
               if (outputs && typeof outputs === "object") {
-                Object.values(outputs).forEach((t) => {
-                  if (t && typeof t.dispose === "function") t.dispose();
+                Object.values(outputs).forEach((val) => {
+                  if (val && typeof val.dispose === "function") val.dispose();
                 });
               }
             } catch { /* ignore */ }
           }
         }
-        throw lastErr || new Error("Не удалось выполнить сегментацию");
-      }
-
-      async function runImglyFallback(inputBlob, W, H, isStale) {
-        const mod = await loadImglyLib();
-        if (isStale()) return null;
-        const removeBackground = mod.removeBackground || mod.default;
-
-        const progressMap = new Map();
-        const resultBlob = await withTimeout(
-          removeBackground(inputBlob, {
-            model: "isnet_quint8",
-            device: "cpu",
-            proxyToWorker: false,
-            output: { format: "image/png", quality: 1, type: "foreground" },
-            progress: (key, current, total) => {
-              if (isStale() || !total || total <= 0) return;
-              progressMap.set(key, { current, total });
-              let sumCur = 0, sumTot = 0;
-              progressMap.forEach((v) => { sumCur += v.current; sumTot += v.total; });
-              const ratio = Math.min(1, sumCur / sumTot);
-              if (String(key).includes("compute")) {
-                bgProgressText.textContent = "Обработка в высоком качестве…";
-                setDeterminateProgress(58 + ratio * 30);
-              } else {
-                bgProgressText.textContent = "Подготовка Neural Engine…";
-                setDeterminateProgress(8 + ratio * 48);
-              }
-            },
-          }),
-          PROCESS_TIMEOUT_MS,
-          "Превышено время ожидания. Попробуйте ещё раз."
-        );
-
-        if (isStale()) return null;
-
-        const tempUrl = URL.createObjectURL(resultBlob);
-        let tmpCanvas = null;
-        try {
-          const outImg = await new Promise((resolve, reject) => {
-            const img = new Image();
-            img.onload = () => resolve(img);
-            img.onerror = () => reject(new Error("Не удалось обработать результат"));
-            img.src = tempUrl;
-          });
-          if (isStale()) return null;
-
-          tmpCanvas = document.createElement("canvas");
-          tmpCanvas.width = W;
-          tmpCanvas.height = H;
-          const tctx = tmpCanvas.getContext("2d", { willReadFrequently: true });
-          tctx.imageSmoothingEnabled = true;
-          tctx.imageSmoothingQuality = "high";
-          tctx.drawImage(outImg, 0, 0, W, H);
-          const data = tctx.getImageData(0, 0, W, H).data;
-
-          const count = W * H;
-          const rawAlpha = new Uint8ClampedArray(count);
-          let maxA = 0;
-          for (let i = 0; i < count; i++) {
-            const a = data[i * 4 + 3];
-            rawAlpha[i] = a;
-            if (a > maxA) maxA = a;
-          }
-          outImg.src = "";
-          if (maxA === 0) throw new Error("Пустая маска от модели");
-          return rawAlpha;
-        } finally {
-          URL.revokeObjectURL(tempUrl);
-          releaseCanvas(tmpCanvas);
-        }
+        throw lastErr || new Error(t("errSegmentation"));
       }
 
       function clearBgResources() {
@@ -3685,16 +3634,17 @@ a
         bgState.beforeUrl = null;
         bgState.hasResult = false;
         bgState.origRgba = null;
-        bgState.decontamRgba = null;
         bgState.rawAlpha = null;
         bgState.overrideAlpha = null;
         bgState.overrideWeight = null;
         bgState.outImageData = null;
         bgState.hasEdits = false;
+        bgState.edgeAutoBypassed = false;
+        bgState.lastErrorKey = null;
         btnResetEdits.disabled = true;
         bgBeforeImg.removeAttribute("src");
         releaseCanvas(bgResultCanvas);
-        hideBrushOverlays();
+        hideBrushCursor();
       }
 
       function stopBgTimer() {
@@ -3729,7 +3679,7 @@ a
         clearBgResources();
         bgError.classList.remove("visible");
         resetBgUI();
-        showToast("Обработка отменена");
+        showToast(t("toastCanceled"));
       }
 
       $("#bgCancelBtn").addEventListener("click", cancelBgRun);
@@ -3750,6 +3700,8 @@ a
         bgState.lastFile = file;
         bgState.hasRealProgress = false;
         bgState.visualPct = 0;
+        bgState.progressPhase = "prep";
+        bgState.lastErrorKey = null;
 
         bgError.classList.remove("visible");
         bgErrorText.textContent = "";
@@ -3758,15 +3710,15 @@ a
         bgProgressBox.classList.add("visible");
         bgProgressBar.classList.add("indeterminate");
         bgProgressBar.style.width = "0%";
-        bgProgressText.textContent = "Подготовка Neural Engine…";
-        bgProgressTimer.textContent = "0.0 сек";
+        bgProgressText.textContent = t("progressPrep");
+        bgProgressTimer.textContent = `0.0 ${t("secUnit")}`;
 
         bgState.startTime = performance.now();
         stopBgTimer();
         bgState.timerId = setInterval(() => {
           if (isStale()) { stopBgTimer(); return; }
           const sec = (performance.now() - bgState.startTime) / 1000;
-          bgProgressTimer.textContent = `${sec.toFixed(1)} сек`;
+          bgProgressTimer.textContent = `${sec.toFixed(1)} ${t("secUnit")}`;
           if (bgState.hasRealProgress && bgState.visualPct < 94) {
             setDeterminateProgress(bgState.visualPct + 0.35);
           }
@@ -3783,8 +3735,7 @@ a
           localOrigUrl = origUrl;
           if (isStale()) { URL.revokeObjectURL(localOrigUrl); return; }
 
-          // Strict mobile cap: 1024px longest side for RMBG-1.4 q8 stability on iPhone Safari
-          const maxLimit = isMobile ? 1024 : 3840;
+          const maxLimit = isMobile ? 1280 : 3840;
           const longest = Math.max(origImg.naturalWidth, origImg.naturalHeight);
           const scale = longest > maxLimit ? maxLimit / longest : 1;
           const W = Math.max(1, Math.round(origImg.naturalWidth * scale));
@@ -3799,75 +3750,40 @@ a
           srcCtx.drawImage(origImg, 0, 0, W, H);
           const origRgba = srcCtx.getImageData(0, 0, W, H).data;
 
-          // Release decoded Image immediately
           origImg.src = "";
 
-          let fallbackBlob = null;
+          let mobileInputBlob = null;
           if (scale < 1 || isMobile) {
             URL.revokeObjectURL(localOrigUrl);
             localOrigUrl = null;
-            fallbackBlob = await new Promise((resolve) => srcCanvas.toBlob(resolve, "image/png"));
+            mobileInputBlob = await new Promise((resolve) => srcCanvas.toBlob(resolve, "image/png"));
             if (isStale()) return;
-            bgState.beforeUrl = URL.createObjectURL(fallbackBlob);
+            bgState.beforeUrl = URL.createObjectURL(mobileInputBlob);
           } else {
             bgState.beforeUrl = localOrigUrl;
           }
           bgBeforeImg.src = bgState.beforeUrl;
 
-          let rawAlpha = null;
+          let rawAlpha;
           if (isMobile) {
-            // Primary mobile engine: modern RMBG-1.4 (q8, WASM, 1024px) with 12s idle fallback to isnet_quint8
-            const mobilePlan = [
-              {
-                key: "rmbg-14-wasm-q8",
-                id: "briaai/RMBG-1.4",
-                size: 1024,
-                opts: { device: "wasm", dtype: "q8", config: { model_type: "custom" } },
-                norm: "rmbg",
-                isLogits: false,
-                defaultInput: "input",
-              },
-            ];
-            try {
-              rawAlpha = await runTransformersPlan(mobilePlan, srcCanvas, W, H, isStale, MOBILE_RMBG_IDLE_MS);
-            } catch (mobileErr) {
-              if (isStale()) return;
-              console.warn("Mobile RMBG-1.4 fallback -> isnet_quint8:", mobileErr);
-              await disposeLoadedModel();
-              releaseCanvas(srcCanvas);
-              srcCanvas = null;
-              bgProgressText.textContent = "Подготовка Neural Engine…";
-              rawAlpha = await runImglyFallback(fallbackBlob, W, H, isStale);
-            }
             releaseCanvas(srcCanvas);
             srcCanvas = null;
-            fallbackBlob = null;
+            rawAlpha = await runMobileEngine(mobileInputBlob, W, H, isStale);
+            mobileInputBlob = null;
           } else {
-            const hasWebGPU = await detectWebGPU();
-            if (isStale()) return;
-            const desktopPlan = getDesktopModelPlan(bgState.mode, hasWebGPU);
-            rawAlpha = await runTransformersPlan(desktopPlan, srcCanvas, W, H, isStale, PROCESS_TIMEOUT_MS);
+            rawAlpha = await runDesktopEngine(srcCanvas, W, H, isStale);
             releaseCanvas(srcCanvas);
             srcCanvas = null;
           }
 
           if (!rawAlpha || isStale()) return;
 
-          setDeterminateProgress(90);
-
-          // Step 1: Connected Components / Island Removal (removes stray clouds, spots, noise)
-          const cleanedAlpha = removeSmallIslands(rawAlpha, W, H);
           setDeterminateProgress(94);
-
-          // Step 2: Color Decontamination (removes colored background halos around fur & hair)
-          const decontamRgba = decontaminateEdges(origRgba, cleanedAlpha, W, H);
-          setDeterminateProgress(97);
 
           bgState.imgW = W;
           bgState.imgH = H;
           bgState.origRgba = origRgba;
-          bgState.decontamRgba = decontamRgba;
-          bgState.rawAlpha = cleanedAlpha;
+          bgState.rawAlpha = rawAlpha;
           bgState.overrideAlpha = new Uint8Array(W * H);
           bgState.overrideWeight = new Uint8Array(W * H);
           bgState.hasEdits = false;
@@ -3879,28 +3795,25 @@ a
           bgState.hasResult = true;
 
           bgState.edgeDensity = 65;
+          bgState.edgeAutoBypassed = false;
           rangeEdgeDensity.value = 65;
-          valEdgeDensity.textContent = "65%";
-          edgeHelperNote.textContent = "Чистые края без островков и фонового ореола.";
+          syncEdgeUI();
           buildAlphaLut(65);
           const autoBypassed = renderMaskedResult({ allowAutoGuard: true });
 
           const elapsed = ((performance.now() - bgState.startTime) / 1000).toFixed(1);
+          bgState.elapsedLabel = elapsed;
           stopBgTimer();
-          bgProgressTimer.textContent = `${elapsed} сек`;
+          bgProgressTimer.textContent = `${elapsed} ${t("secUnit")}`;
           setDeterminateProgress(100);
 
-          bgMeta.textContent = `${W} × ${H} px · PNG · ${elapsed} сек`;
+          syncBgMeta();
           setBrushMode("compare");
           setSplit(50);
           bgProgressBox.classList.remove("visible");
           bgWorkspace.classList.add("visible");
           bgState.busy = false;
-          showToast(
-            autoBypassed
-              ? "Контур смягчён автоматически для сохранения объекта"
-              : `Готово за ${elapsed} сек`
-          );
+          showToast(autoBypassed ? t("toastAutoSoftened") : t("toastDoneIn")(elapsed));
         } catch (err) {
           if (isStale()) return;
           console.error(err);
@@ -3908,10 +3821,18 @@ a
           if (localOrigUrl && bgState.beforeUrl !== localOrigUrl) URL.revokeObjectURL(localOrigUrl);
           clearBgResources();
           resetBgUI();
-          bgErrorText.textContent =
-            err?.message && err.message.includes("Превышено")
-              ? err.message
-              : "Не удалось завершить обработку. Проверьте соединение и попробуйте ещё раз.";
+
+          const msg = err?.message || "";
+          if (msg === t("errTimeoutExpress") || msg === I18N.ru.errTimeoutExpress || msg === I18N.en.errTimeoutExpress) {
+            bgState.lastErrorKey = "errTimeoutExpress";
+          } else if (msg === t("errTimeoutProcess") || msg === I18N.ru.errTimeoutProcess || msg === I18N.en.errTimeoutProcess) {
+            bgState.lastErrorKey = "errTimeoutProcess";
+          } else if (msg === t("errTimeout") || msg === I18N.ru.errTimeout || msg === I18N.en.errTimeout) {
+            bgState.lastErrorKey = "errTimeout";
+          } else {
+            bgState.lastErrorKey = "errBgGeneric";
+          }
+          bgErrorText.textContent = t(bgState.lastErrorKey);
           bgError.classList.add("visible");
         } finally {
           releaseCanvas(srcCanvas);
@@ -3929,12 +3850,13 @@ a
         if (!bgState.hasResult) return;
         bgResultCanvas.toBlob((blob) => {
           if (!blob) return;
-          saveOrShareImageBlob(blob, `${bgState.fileName}-vanta.png`, "image/png");
+          triggerDownload(blob, `${bgState.fileName}-vanta-4k.png`);
+          showToast(t("toastPngSaved"));
         }, "image/png");
       });
 
       /* ===================================================================
-         TAB 2: APPLE MOCKUP (Rounded 2D & 3D Shadow + iOS Share Sheet Save)
+         TAB 2: APPLE MOCKUP (Exact Rounded Shadow in 2D & 3D + Memory Cleanup)
          =================================================================== */
       const mockupCanvas = $("#mockupCanvas");
       const mockupStage = $("#mockupStage");
@@ -4019,11 +3941,9 @@ a
         ctx.closePath();
       }
 
-      function createDemoScreenshot() {
-        const c = document.createElement("canvas");
-        c.width = 1280;
-        c.height = 800;
+      function drawDemoScreenshotInto(c) {
         const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, 1280, 800);
 
         const bg = ctx.createLinearGradient(0, 0, 1280, 800);
         bg.addColorStop(0, "#17191F");
@@ -4073,16 +3993,16 @@ a
 
         ctx.fillStyle = "rgba(255,255,255,0.58)";
         ctx.font = "400 24px -apple-system, Inter, sans-serif";
-        ctx.fillText("Студийная точность и скорость в одном минималистичном окне.", 640, 404);
+        ctx.fillText(t("demoSubtitle"), 640, 404);
 
-        const cards = [
+        const demoCards = [
           { label: "ENGINE", value: "Neural", sub: "Studio precision" },
           { label: "OUTPUT", value: "4K PNG", sub: "Lossless alpha" },
           { label: "SPEED", value: "Instant", sub: "Zero queues" },
         ];
         const cw = 250, ch = 132, gap = 24;
         const startX = (1280 - (cw * 3 + gap * 2)) / 2;
-        cards.forEach((card, i) => {
+        demoCards.forEach((card, i) => {
           const x = startX + i * (cw + gap);
           const y = 486;
           roundRectPath(ctx, x, y, cw, ch, 20);
@@ -4105,11 +4025,12 @@ a
           ctx.font = "400 14px -apple-system, Inter, sans-serif";
           ctx.fillText(card.sub, x + 24, y + 108);
         });
-
-        return c;
       }
 
-      const demoSource = createDemoScreenshot();
+      const demoSource = document.createElement("canvas");
+      demoSource.width = 1280;
+      demoSource.height = 800;
+      drawDemoScreenshotInto(demoSource);
 
       const glState = {
         canvas: document.createElement("canvas"),
@@ -4534,16 +4455,18 @@ a
 
       $("#mockupDownloadBtn").addEventListener("click", () => {
         const exp = renderExportCanvas();
+        const w = exp.width, h = exp.height;
         exp.toBlob((blob) => {
           releaseCanvas(exp);
           if (!blob) return;
-          saveOrShareImageBlob(blob, `${mockupState.fileName}-vanta-mockup.png`, "image/png");
+          triggerDownload(blob, `${mockupState.fileName}-vanta-mockup.png`);
+          showToast(t("toastMockupSaved")(w, h));
         }, "image/png");
       });
 
       $("#mockupCopyBtn").addEventListener("click", async () => {
         if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
-          showToast("Копирование PNG не поддерживается");
+          showToast(t("toastCopyUnsupported"));
           return;
         }
         const exp = renderExportCanvas();
@@ -4552,17 +4475,15 @@ a
           if (!blob) return;
           try {
             await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-            showToast("Мокап скопирован в буфер обмена");
+            showToast(t("toastMockupCopied"));
           } catch {
-            showToast("Разрешите доступ к буферу обмена");
+            showToast(t("toastClipboardPerm"));
           }
         }, "image/png");
       });
 
-      scheduleMockupRender();
-
       /* ===================================================================
-         TAB 3: CONVERTER & COMPRESSOR (iOS Share Sheet Save + RAM Cleanup)
+         TAB 3: CONVERTER & COMPRESSOR (Strict Memory Cleanup)
          =================================================================== */
       const convState = {
         img: null,
@@ -4589,6 +4510,13 @@ a
       const convHeight = $("#convHeight");
       const convQuality = $("#rangeConvQuality");
       const convDownloadBtn = $("#convDownloadBtn");
+
+      function syncConvQualityUI() {
+        const isPng = convState.format === "image/png";
+        convQuality.disabled = isPng;
+        $("#valConvQuality").textContent = isPng ? "Lossless" : `${convState.quality}%`;
+        $("#qualityNote").textContent = isPng ? t("qualityNotePng") : t("qualityNoteLossy");
+      }
 
       function clearConvUrls() {
         if (convState.imgUrl) URL.revokeObjectURL(convState.imgUrl);
@@ -4691,13 +4619,8 @@ a
         btn.addEventListener("click", () => {
           convState.format = btn.dataset.format;
           $$("#convFormatSeg [data-format]").forEach((b) => b.classList.toggle("active", b === btn));
-          const isPng = convState.format === "image/png";
           const isJpeg = convState.format === "image/jpeg";
-          convQuality.disabled = isPng;
-          $("#valConvQuality").textContent = isPng ? "Lossless" : `${convState.quality}%`;
-          $("#qualityNote").textContent = isPng
-            ? "PNG сохраняет максимум деталей без потерь."
-            : "Идеальный баланс резкости и компактности.";
+          syncConvQualityUI();
           $("#jpegBgGroup").style.display = isJpeg ? "flex" : "none";
           scheduleConvert();
         });
@@ -4769,8 +4692,85 @@ a
       convDownloadBtn.addEventListener("click", () => {
         if (!convState.outBlob) return;
         const ext = convState.format === "image/webp" ? "webp" : convState.format === "image/jpeg" ? "jpg" : "png";
-        saveOrShareImageBlob(convState.outBlob, `${convState.fileName}-vanta.${ext}`, convState.format);
+        triggerDownload(convState.outBlob, `${convState.fileName}-vanta.${ext}`);
+        showToast(t("toastFileSaved")(ext));
       });
+
+      /* ----------------------------- Apply Language ----------------------------- */
+      function applyLang(lang, persist = false) {
+        currentLang = lang === "ru" ? "ru" : "en";
+        document.documentElement.lang = currentLang;
+
+        if (persist) {
+          try { localStorage.setItem("vanta-lang", currentLang); } catch { /* ignore */ }
+        }
+
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute("content", t("metaDesc"));
+
+        $$("[data-lang]").forEach((btn) => {
+          const isAct = btn.dataset.lang === currentLang;
+          btn.classList.toggle("active", isAct);
+          btn.setAttribute("aria-pressed", String(isAct));
+        });
+
+        $$("[data-i18n]").forEach((el) => {
+          el.textContent = t(el.dataset.i18n);
+        });
+
+        $$("[data-i18n-html]").forEach((el) => {
+          el.innerHTML = t(el.dataset.i18nHtml);
+        });
+
+        $$("[data-i18n-aria]").forEach((el) => {
+          el.setAttribute("aria-label", t(el.dataset.i18nAria));
+        });
+
+        $$("[data-i18n-alt]").forEach((el) => {
+          el.setAttribute("alt", t(el.dataset.i18nAlt));
+        });
+
+        $$("[data-i18n-title]").forEach((el) => {
+          el.setAttribute("title", t(el.dataset.i18nTitle));
+        });
+
+        $$("[data-i18n-placeholder]").forEach((el) => {
+          el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder));
+        });
+
+        syncBgModeUI();
+        syncEdgeUI();
+        syncBrushModeLabel();
+        syncBgMeta();
+        syncConvQualityUI();
+
+        if (bgState.busy) {
+          bgProgressText.textContent = bgState.progressPhase === "proc" ? t("progressProc") : t("progressPrep");
+          const sec = ((performance.now() - bgState.startTime) / 1000).toFixed(1);
+          bgProgressTimer.textContent = `${sec} ${t("secUnit")}`;
+        } else {
+          bgProgressText.textContent = t("progressPrep");
+          bgProgressTimer.textContent = `0.0 ${t("secUnit")}`;
+        }
+
+        if (bgState.lastErrorKey && bgError.classList.contains("visible")) {
+          bgErrorText.textContent = t(bgState.lastErrorKey);
+        }
+
+        drawDemoScreenshotInto(demoSource);
+        scheduleMockupRender();
+        requestAnimationFrame(updateIndicator);
+      }
+
+      $$("[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.lang !== currentLang) {
+            applyLang(btn.dataset.lang, true);
+          }
+        });
+      });
+
+      applyLang(currentLang, false);
 
       window.addEventListener("beforeunload", () => {
         stopBgTimer();
@@ -4778,6 +4778,7 @@ a
         if (mockupState.imgUrl) URL.revokeObjectURL(mockupState.imgUrl);
         releaseCanvas(glState.canvas);
         releaseCanvas(grainCanvas);
+        releaseCanvas(demoSource);
         clearConvUrls();
       });
     })();
